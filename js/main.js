@@ -159,6 +159,66 @@
     html.classList.remove('tt-playing', 'tt-dark', 'tt-light');
   });
 
+  /* ---------- Яндекс.Карта в контактах ----------
+     JavaScript API Яндекс.Карт (без рекламы, в отличие от виджета-iframe).
+     Скрипт грузится, только когда блок карты подходит к экрану.
+     Колесо мыши страницу не перехватывает; на телефоне карту двигают
+     двумя пальцами, одним — прокручивается страница.
+     Ключ API (бесплатный, developer.tech.yandex.ru) можно добавить в YMAPS_KEY. */
+  var YMAPS_KEY = '';
+  var mapEl = document.querySelector('[data-yandex-map]');
+
+  function initYandexMap() {
+    var lat = parseFloat(mapEl.dataset.lat);
+    var lon = parseFloat(mapEl.dataset.lon);
+    var touch = window.matchMedia('(pointer: coarse)').matches;
+    var map = new window.ymaps.Map(mapEl, {
+      center: [lat, lon],
+      zoom: 16,
+      controls: []
+    }, {
+      suppressMapOpenBlock: true
+    });
+    // кнопки масштаба — справа: слева у рамки карты скругление
+    map.controls.add('zoomControl', {
+      size: 'small',
+      position: { right: 16, top: Math.round(mapEl.clientHeight * 0.38) }
+    });
+    map.behaviors.disable('scrollZoom');
+    if (touch) map.behaviors.disable('drag');
+    map.geoObjects.add(new window.ymaps.Placemark([lat, lon], {
+      iconCaption: 'Дом с лампочкой',
+      hintContent: 'Музей-квартира «СССР 50-е», 2-я Парковая ул., 18, кв. 1'
+    }, {
+      preset: 'islands#dotIconWithCaption',
+      iconColor: '#EF6406'
+    }));
+    mapEl.closest('.contacts__map').classList.add('is-loaded');
+  }
+
+  function loadYandexMap() {
+    if (window.ymaps) { window.ymaps.ready(initYandexMap); return; }
+    var s = document.createElement('script');
+    s.src = 'https://api-maps.yandex.ru/2.1/?lang=ru_RU' + (YMAPS_KEY ? '&apikey=' + YMAPS_KEY : '');
+    s.async = true;
+    s.onload = function () { window.ymaps.ready(initYandexMap); };
+    document.head.appendChild(s);
+  }
+
+  if (mapEl) {
+    if ('IntersectionObserver' in window) {
+      var mapObserver = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) {
+          mapObserver.disconnect();
+          loadYandexMap();
+        }
+      }, { rootMargin: '600px 0px' });
+      mapObserver.observe(mapEl.closest('.contacts__map'));
+    } else {
+      loadYandexMap();
+    }
+  }
+
   /* ---------- Мобильное меню (бургер) ---------- */
   var siteHeader = document.querySelector('.header');
   var burger = siteHeader && siteHeader.querySelector('.header__burger');

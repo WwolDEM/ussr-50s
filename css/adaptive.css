@@ -550,6 +550,7 @@
   }
 
   .contacts__map {
+    position: relative;
     width: calc(100% + var(--g));
     height: auto;
     aspect-ratio: 1071 / 983;

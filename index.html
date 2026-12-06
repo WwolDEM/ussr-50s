@@ -507,12 +507,12 @@
         <a href="tel:+79031283606">+7(903)128-36-06</a><br>
         <a href="mailto:museum50@mail.ru">museum50@mail.ru</a>
       </p>
-      <a data-reveal="zoom" class="contacts__map" href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%202-%D1%8F%20%D0%9F%D0%B0%D1%80%D0%BA%D0%BE%D0%B2%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%2018"
-         target="_blank" rel="noopener" aria-label="Открыть адрес на Яндекс Картах (в новой вкладке)">
-        <img src="assets/img/map.webp" width="1071" height="983"
-             alt="Карта района: Дом с лампочкой на 2-й Парковой улице, рядом метро «Измайловская»">
-        <span class="contacts__lamp" aria-hidden="true"></span>
-      </a>
+      <div data-reveal="zoom" class="contacts__map">
+        <!-- Яндекс.Карта (JavaScript API) подгружается, когда блок доходит до экрана — см. js/main.js -->
+        <div class="contacts__map-canvas" data-yandex-map data-lat="55.791436" data-lon="37.782120"
+             role="region" aria-label="Карта: Дом с лампочкой, 2-я Парковая улица, 18"></div>
+        <a class="contacts__map-fallback" href="https://yandex.ru/maps/org/dom_s_lampochkoy/74046052215/" target="_blank" rel="noopener">открыть на&nbsp;Яндекс Картах <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
     </section>
 
   </main>
