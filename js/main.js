@@ -4,6 +4,16 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Сайт всегда открывается с самого верха (если в адресе нет #якоря):
+     мобильные браузеры любят восстанавливать старую прокрутку, и тогда
+     верх арки на первом экране уходит под «липкую» шапку. */
+  if (!location.hash) {
+    window.scrollTo(0, 0);
+    window.addEventListener('load', function () {
+      if (!location.hash && window.scrollY < 200) window.scrollTo(0, 0);
+    });
+  }
+
   /* ---------- Заголовки: разбиваем на буквы для анимации ----------
      Скринридер читает исходный текст из aria-label, буквы от него скрыты. */
   document.querySelectorAll('[data-reveal="title"]').forEach(function (title) {
