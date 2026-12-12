@@ -105,7 +105,7 @@
    ========================================================= */
 
 .interior--shoots {
-  height: calc(1927 * var(--u));
+  height: calc(1560 * var(--u)); /* как «интерьер» на главной */
 }
 
 /* план — тот же компонент, что на главной, но стоит правее */
@@ -131,7 +131,10 @@
   font-size: max(13px, calc(20 * var(--u)));
 }
 
-/* ---------- карточки комнат справа и снизу ---------- */
+/* ---------- локация справа от плана ----------
+   Как «интерьер» на главной: на виду одна комната — та, что выбрана
+   на плане (наведение, фокус или тап). По умолчанию — гостиная.
+   Карточки лежат друг на друге, JS переключает .is-active. */
 
 .loc-cards {
   inset: 0;
@@ -140,59 +143,63 @@
   pointer-events: none;
 }
 
-.loc-cards > .loc-cards__intro,
+.loc-cards > .loc-cards__intro {
+  position: absolute;
+  left: calc(1185 * var(--u));
+  top: calc(461 * var(--u));
+  width: calc(606 * var(--u));
+}
+
+.loc-card {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.loc-card.is-active {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
 .loc-card > * {
   position: absolute;
   left: calc(var(--x, 0) * var(--u));
   top: calc(var(--y, 0) * var(--u));
   width: calc(var(--w) * var(--u));
   height: calc(var(--h) * var(--u));
-  pointer-events: auto;
 }
 
-.loc-cards__intro { --x: 1185; --y: 461; --w: 600; }
+.loc-card.is-active > * {
+  pointer-events: auto;
+  animation: room-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.loc-card.is-active > .loc-card__body {
+  animation-delay: 0.06s;
+}
 
 .loc-card__photo {
+  --x: 1185; --y: 526; --w: 606; --h: 560;
   object-fit: cover;
-  outline: calc(3 * var(--u)) solid transparent;
-  outline-offset: calc(8 * var(--u));
+}
+
+.loc-card__body {
+  --x: 1185; --y: 1120; --w: 606;
 }
 
 .loc-card__title {
   font-weight: 700;
-  transition: color 0.45s var(--ease-soft);
-}
-
-.loc-card__title + p {
-  margin-top: 1em;
-}
-
-/* комната, выбранная на плане (или под курсором), подсвечена */
-.loc-card.is-active .loc-card__photo {
-  outline-color: var(--c-orange);
-}
-
-.loc-card.is-active .loc-card__title {
+  font-size: max(15px, calc(24 * var(--u)));
+  line-height: 0.893;
   color: var(--c-orange);
 }
 
-.loc-card--hall .loc-card__photo    { --x: 1185; --y: 526;  --w: 273; --h: 269; }
-.loc-card--hall .loc-card__body     { --x: 1495; --y: 526;  --w: 264; }
-
-.loc-card--bath .loc-card__photo    { --x: 1495; --y: 836;  --w: 296; --h: 323; }
-.loc-card--bath .loc-card__body     { --x: 1203; --y: 862;  --w: 264; }
-
-.loc-card--kitchen .loc-card__photo { --x: 1185; --y: 1198; --w: 272; --h: 269; }
-.loc-card--kitchen .loc-card__body  { --x: 1495; --y: 1198; --w: 264; }
-
-.loc-card--living .loc-card__photo  { --x: 100;  --y: 1537; --w: 272; --h: 269; }
-.loc-card--living .loc-card__body   { --x: 410;  --y: 1537; --w: 203; }
-
-.loc-card--bedroom .loc-card__photo { --x: 703;  --y: 1537; --w: 272; --h: 268; }
-.loc-card--bedroom .loc-card__body  { --x: 1013; --y: 1537; --w: 203; }
-
-.loc-card--balcony .loc-card__photo { --x: 1306; --y: 1537; --w: 271; --h: 272; }
-.loc-card--balcony .loc-card__body  { --x: 1616; --y: 1537; --w: 203; }
+.loc-card__title + p {
+  margin-top: calc(20 * var(--u));
+}
 
 /* =========================================================
    06 стоимость — общий компонент .rental (оранжевая плашка + фото)
@@ -594,38 +601,46 @@
     font-size: calc(15 * var(--m));
   }
 
+  /* одна комната под планом; карточки лежат в одной ячейке сетки */
   .loc-cards {
-    display: flex;
-    flex-direction: column;
-    gap: calc(26 * var(--m));
+    display: grid;
+    gap: calc(14 * var(--m));
     margin-top: calc(18 * var(--m));
-    pointer-events: auto;
   }
 
-  .loc-cards > .loc-cards__intro,
+  .loc-cards > .loc-cards__intro {
+    position: static;
+    width: auto;
+  }
+
+  .loc-card {
+    position: relative;
+    inset: auto;
+    grid-area: 2 / 1;
+    display: flex;
+    flex-direction: column;
+    gap: calc(14 * var(--m));
+  }
+
   .loc-card > * {
     position: static;
     width: auto;
     height: auto;
   }
 
-  .loc-card {
-    display: grid;
-    grid-template-columns: 42% 1fr;
-    align-items: start;
-    gap: calc(14 * var(--m));
-  }
-
   .loc-card__photo {
     width: 100%;
     height: auto;
-    aspect-ratio: 1;
-    outline-offset: 4px;
-    outline-width: 2px;
+    aspect-ratio: 606 / 560;
   }
 
-  .loc-card__body {
-    font-size: calc(13.5 * var(--m));
+  .loc-card__title {
+    font-size: calc(18 * var(--m));
+    line-height: 1.1;
+  }
+
+  .loc-card__title + p {
+    margin-top: calc(10 * var(--m));
   }
 
   /* ---------- 06 стоимость ---------- */

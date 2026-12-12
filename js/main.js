@@ -371,10 +371,10 @@
 
   /* ---------- План квартиры: комната → предметы справа ----------
      Кнопка [data-room="id"] показывает панель [data-room-panel="id"] (главная)
-     или подсвечивает карточку локации [data-room-card="id id2"] («съёмки»:
-     одна карточка может объединять несколько комнат — тогда подсвечиваются
-     все их подписи на плане). Срабатывает при наведении, фокусе с клавиатуры
-     и клике/тапе. Выбранная комната остаётся активной, пока не выбрана другая. */
+     или карточку локации [data-room-card="id id2"] («съёмки»: одна карточка
+     может объединять несколько комнат — тогда подсвечиваются все их подписи
+     на плане). Срабатывает при наведении, фокусе с клавиатуры и клике/тапе.
+     Выбранная комната остаётся активной, пока не выбрана другая. */
   var roomButtons = Array.prototype.slice.call(document.querySelectorAll('[data-room]'));
   var roomPanels = Array.prototype.slice.call(document.querySelectorAll('[data-room-panel]'));
   var roomCaptions = Array.prototype.slice.call(document.querySelectorAll('[data-room-caption]'));
@@ -399,7 +399,12 @@
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
-    roomCards.forEach(function (c) { c.classList.toggle('is-active', c === card); });
+    roomCards.forEach(function (c) {
+      var active = c === card;
+      c.classList.toggle('is-active', active);
+      c.setAttribute('aria-hidden', active ? 'false' : 'true');
+      if ('inert' in c) c.inert = !active;
+    });
     roomPanels.forEach(function (panel) {
       var active = panel.dataset.roomPanel === id;
       panel.classList.toggle('is-active', active);
@@ -427,15 +432,6 @@
       e.preventDefault();
       roomButtons[(i + step + roomButtons.length) % roomButtons.length].focus();
     });
-  });
-
-  // наведение на карточку локации подсвечивает её комнаты на плане
-  roomCards.forEach(function (card) {
-    card.addEventListener('mouseenter', function () {
-      clearTimeout(hoverTimer);
-      hoverTimer = setTimeout(function () { setRoom(cardRooms(card)[0]); }, 80);
-    });
-    card.addEventListener('mouseleave', function () { clearTimeout(hoverTimer); });
   });
 
   // ссылка вида index.html?room=kitchen#interior сразу открывает нужную комнату

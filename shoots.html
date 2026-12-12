@@ -127,7 +127,7 @@
           <p>Площадь квартиры — 56&nbsp;м²<br>С&nbsp;подробной планировкой музея-квартиры можно ознакомиться</p>
           <a data-theme-link="light" class="btn btn--orange plan__note-btn" href="index.html#interior">здесь</a>
         </figcaption>
-        <div class="plan__rooms" role="group" aria-label="Комнаты: наведите или нажмите, чтобы найти локацию в списке">
+        <div class="plan__rooms" role="group" aria-label="Комнаты: наведите или нажмите, чтобы посмотреть локацию">
           <button class="plan__room plan__room--balcony plan__room--h" type="button" data-room="balcony" aria-controls="loc-balcony" aria-pressed="false">балкон</button>
           <button class="plan__room plan__room--kitchen plan__room--h" type="button" data-room="kitchen" aria-controls="loc-kitchen" aria-pressed="false">кухня</button>
           <button class="plan__room plan__room--bedroom plan__room--h" type="button" data-room="bedroom" aria-controls="loc-bedroom" aria-pressed="false">спальня</button>
@@ -139,58 +139,58 @@
         </div>
       </figure>
 
-      <div class="loc-cards">
-        <p data-reveal="up" class="text loc-cards__intro"><b>Квартира состоит из&nbsp;нескольких комнат-локаций:</b></p>
+      <div data-reveal="fade" class="loc-cards" aria-live="polite">
+        <p class="text loc-cards__intro"><b>Квартира состоит из&nbsp;нескольких комнат-локаций:</b></p>
         <article class="loc-card loc-card--hall" id="loc-hall" data-room-card="hall corridor">
           <!-- ЗАГЛУШКА: текст комнаты в макете шаблонный -->
-          <img data-reveal="develop" class="loc-card__photo" src="assets/img/loc-hall.webp" width="273" height="269" loading="lazy"
+          <img class="loc-card__photo" src="assets/img/loc-hall.webp" width="606" height="560" loading="lazy"
                alt="Длинный коридор с паркетом «ёлочкой» и деревянными дверями">
-          <div data-reveal="up" class="text loc-card__body">
-            <h3 class="loc-card__title">Прихожая и&nbsp;коридор:</h3>
+          <div class="text loc-card__body">
+            <h3 class="loc-card__title">Прихожая и&nbsp;коридор</h3>
             <p>Здесь знакомые детали соседствуют с&nbsp;необычными коллекционными находками, за&nbsp;каждой из&nbsp;которых скрывается своя история. Особое место занимают редкие экспонаты, позволяющие по-новому взглянуть на&nbsp;повседневную жизнь того времени.</p>
           </div>
         </article>
         <article class="loc-card loc-card--bath" id="loc-bath" data-room-card="bathroom toilet">
           <!-- ЗАГЛУШКА: текст комнаты в макете шаблонный -->
-          <img data-reveal="develop" class="loc-card__photo" src="assets/img/loc-bath.webp" width="296" height="323" loading="lazy"
+          <img class="loc-card__photo" src="assets/img/loc-bath.webp" width="606" height="560" loading="lazy"
                alt="Ванная с газовой колонкой над ванной и белой кафельной плиткой">
-          <div data-reveal="up" class="text loc-card__body">
-            <h3 class="loc-card__title">Ванная комната и&nbsp;санузел:</h3>
+          <div class="text loc-card__body">
+            <h3 class="loc-card__title">Ванная комната и&nbsp;санузел</h3>
             <p>Здесь знакомые детали соседствуют с&nbsp;необычными коллекционными находками, за&nbsp;каждой из&nbsp;которых скрывается своя история. Особое место занимают редкие экспонаты, позволяющие по-новому взглянуть на&nbsp;повседневную жизнь того времени.</p>
           </div>
         </article>
         <article class="loc-card loc-card--kitchen" id="loc-kitchen" data-room-card="kitchen">
           <!-- ЗАГЛУШКА: текст комнаты в макете шаблонный -->
-          <img data-reveal="develop" class="loc-card__photo" src="assets/img/loc-kitchen.webp" width="272" height="269" loading="lazy"
+          <img class="loc-card__photo" src="assets/img/loc-kitchen.webp" width="606" height="560" loading="lazy"
                alt="Старая газовая плита с духовкой, алюминиевой кастрюлей и чайником">
-          <div data-reveal="up" class="text loc-card__body">
-            <h3 class="loc-card__title">Кухня:</h3>
+          <div class="text loc-card__body">
+            <h3 class="loc-card__title">Кухня</h3>
             <p>Здесь знакомые детали соседствуют с&nbsp;необычными коллекционными находками, за&nbsp;каждой из&nbsp;которых скрывается своя история. Особое место занимают редкие экспонаты, позволяющие по-новому взглянуть на&nbsp;повседневную жизнь того времени.</p>
           </div>
         </article>
         <article class="loc-card loc-card--living is-active" id="loc-living" data-room-card="living">
-          <img data-reveal="develop" class="loc-card__photo" src="assets/img/loc-living.webp" width="272" height="269" loading="lazy"
+          <img class="loc-card__photo" src="assets/img/loc-living.webp" width="606" height="560" loading="lazy"
                alt="Круглый стол с цветочной скатертью и хрустальным графином у окна">
-          <div data-reveal="up" class="text loc-card__body">
-            <h3 class="loc-card__title">Гостиная:</h3>
+          <div class="text loc-card__body">
+            <h3 class="loc-card__title">Гостиная</h3>
             <p>Сердце квартиры, где звучат мелодии из&nbsp;радиолы и&nbsp;оживает музыка старинного пианино F.&nbsp;Mühlbach. Здесь уютный диван располагает к&nbsp;душевным беседам, книжный шкаф хранит целую коллекцию историй, а&nbsp;за&nbsp;столом с&nbsp;угощениями собираются гости.</p>
           </div>
         </article>
         <article class="loc-card loc-card--bedroom" id="loc-bedroom" data-room-card="bedroom">
           <!-- ЗАГЛУШКА: текст комнаты в макете шаблонный -->
-          <img data-reveal="develop" class="loc-card__photo" src="assets/img/loc-bedroom.webp" width="272" height="268" loading="lazy"
+          <img class="loc-card__photo" src="assets/img/loc-bedroom.webp" width="606" height="560" loading="lazy"
                alt="Печатная машинка Underwood на письменном столе">
-          <div data-reveal="up" class="text loc-card__body">
-            <h3 class="loc-card__title">Спальня:</h3>
+          <div class="text loc-card__body">
+            <h3 class="loc-card__title">Спальня</h3>
             <p>Здесь знакомые детали соседствуют с&nbsp;необычными коллекционными находками, за&nbsp;каждой из&nbsp;которых скрывается своя история. Особое место занимают редкие экспонаты, позволяющие по-новому взглянуть на&nbsp;повседневную жизнь того времени.</p>
           </div>
         </article>
         <article class="loc-card loc-card--balcony" id="loc-balcony" data-room-card="balcony">
           <!-- ЗАГЛУШКА: текст комнаты в макете шаблонный -->
-          <img data-reveal="develop" class="loc-card__photo" src="assets/img/loc-balcony.webp" width="271" height="272" loading="lazy"
+          <img class="loc-card__photo" src="assets/img/loc-balcony.webp" width="606" height="560" loading="lazy"
                alt="Велосипед под потолком, шезлонг и старые вещи на балконе">
-          <div data-reveal="up" class="text loc-card__body">
-            <h3 class="loc-card__title">Балкон:</h3>
+          <div class="text loc-card__body">
+            <h3 class="loc-card__title">Балкон</h3>
             <p>Здесь знакомые детали соседствуют с&nbsp;необычными коллекционными находками, за&nbsp;каждой из&nbsp;которых скрывается своя история. Особое место занимают редкие экспонаты, позволяющие по-новому взглянуть на&nbsp;повседневную жизнь того времени.</p>
           </div>
         </article>
