@@ -106,42 +106,71 @@
 
   /* ---------- Переход между белой и чёрной страницами ----------
      Ссылки с data-theme-link="dark|light" ведут на страницу другой темы.
-     Уход: темнота (или свет) расходится от точки клика, лампа мигает.
-     Приход: на чёрной — «вспышка проектора»,
-     на белой — страница проявляется. Флаг передаётся через sessionStorage;
-     класс tt-playing ставится ещё в <head>, чтобы страница не мелькнула. */
+     На чёрную: «диафрагма» сжимается к точке клика, на новой странице
+     раскрывается из той же точки (координаты — долями экрана — передаются
+     через sessionStorage). На белую: ламели-«жалюзи» закрываются,
+     на новой странице открываются. Без вспышек и мигания.
+     Класс tt-playing ставится ещё в <head>, чтобы страница не мелькнула. */
   var TT_KEY = 'theme-transition';
+  var TT_AT = 'theme-transition-at';
+  var SLATS = 10;
   var html = document.documentElement;
   var intro = html.classList.contains('tt-dark') ? 'dark'
             : html.classList.contains('tt-light') ? 'light' : null;
-  try { sessionStorage.removeItem(TT_KEY); } catch (e) { /* хранилище недоступно */ }
+  var introAt = null;
+  try {
+    introAt = (sessionStorage.getItem(TT_AT) || '').split(',').map(parseFloat);
+    sessionStorage.removeItem(TT_KEY);
+    sessionStorage.removeItem(TT_AT);
+  } catch (e) { /* хранилище недоступно */ }
 
   function endIntro() {
     html.classList.remove('tt-playing', 'tt-dark', 'tt-light');
     checkReveal();
   }
 
-  function makeOverlay(cls, inner) {
+  function makeOverlay(cls) {
     var el = document.createElement('div');
     el.className = 'tt ' + cls;
     el.setAttribute('aria-hidden', 'true');
-    if (inner) el.innerHTML = inner;
+    if (cls.indexOf('tt--blinds') > -1) {
+      for (var i = 0; i < SLATS; i++) {
+        var slat = document.createElement('i');
+        slat.className = 'tt__slat';
+        slat.style.setProperty('--i', i);
+        el.appendChild(slat);
+      }
+    }
     document.body.appendChild(el);
     return el;
   }
 
+  // «диафрагма» с центром в (x, y): радиус до дальнего угла экрана
+  function makeIris(cls, x, y) {
+    var w = window.innerWidth;
+    var h = window.innerHeight;
+    var el = makeOverlay('tt--iris ' + cls);
+    el.style.setProperty('--cx', x + 'px');
+    el.style.setProperty('--cy', y + 'px');
+    el.style.setProperty('--tt-rmax', Math.ceil(Math.hypot(Math.max(x, w - x), Math.max(y, h - y))) + 'px');
+    return el;
+  }
+
+  if (intro) html.classList.add('tt-arrived');
+
   if (intro && reduceMotion) {
     endIntro();
   } else if (intro === 'dark') {
-    var flash = makeOverlay('tt--projector');
+    var at = introAt && introAt.length === 2 && !isNaN(introAt[0]) ? introAt : [0.5, 0.5];
+    var iris = makeIris('tt--iris-open', at[0] * window.innerWidth, at[1] * window.innerHeight);
     html.classList.remove('tt-dark');
-    setTimeout(endIntro, 80);
-    setTimeout(function () { flash.remove(); }, 400);
+    setTimeout(endIntro, 150);
+    setTimeout(function () { iris.remove(); }, 800);
   } else if (intro === 'light') {
-    var veil = makeOverlay('tt--fade-light');
+    var blinds = makeOverlay('tt--blinds tt--blinds-open');
     html.classList.remove('tt-light');
-    setTimeout(endIntro, 60);
-    setTimeout(function () { veil.remove(); }, 400);
+    setTimeout(endIntro, 150);
+    setTimeout(function () { blinds.remove(); }, 900);
   }
 
   document.querySelectorAll('[data-theme-link]').forEach(function (link) {
@@ -150,15 +179,20 @@
       if (reduceMotion) return; // обычный переход
       e.preventDefault();
       var theme = link.dataset.themeLink;
-      // точка, откуда расходится темнота/свет: клик или центр ссылки (клавиатура)
+      // точка, к которой сжимается диафрагма: клик или центр ссылки (клавиатура)
       var r = link.getBoundingClientRect();
       var x = e.clientX || r.left + r.width / 2;
       var y = e.clientY || r.top + r.height / 2;
-      var out = makeOverlay(theme === 'dark' ? 'tt--to-dark' : 'tt--to-light');
-      out.style.setProperty('--cx', x + 'px');
-      out.style.setProperty('--cy', y + 'px');
-      try { sessionStorage.setItem(TT_KEY, theme); } catch (err) { /* без вступления */ }
-      setTimeout(function () { window.location.href = link.href; }, 520);
+      if (theme === 'dark') {
+        makeIris('tt--iris-close', x, y);
+      } else {
+        makeOverlay('tt--blinds tt--blinds-close');
+      }
+      try {
+        sessionStorage.setItem(TT_KEY, theme);
+        sessionStorage.setItem(TT_AT, (x / window.innerWidth).toFixed(4) + ',' + (y / window.innerHeight).toFixed(4));
+      } catch (err) { /* без вступления */ }
+      setTimeout(function () { window.location.href = link.href; }, theme === 'dark' ? 580 : 620);
     });
   });
 

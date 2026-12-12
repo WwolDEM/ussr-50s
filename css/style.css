@@ -1603,14 +1603,21 @@ a:focus-visible .arrow {
 }
 
 /* =========================================================
-   Переход между страницами: белая ↔ чёрная
-   «Свет гаснет — мотор!»: на белой странице от кнопки расползается
-   темнота, лампа мигает; на чёрной кадр «вспыхивает», как в проекторе.
-   Весь переход — около секунды.
-   «Включили свет»: на чёрной странице от кнопки расходится свет,
-   лампа помигивает и загорается; белая страница проявляется.
+   Переход между страницами: белая ↔ чёрная, без вспышек
+   Белая → чёрная («съёмки»): диафрагма объектива — кадр сжимается
+   в круг с оранжевым ободком к нажатой кнопке, как в старом кино;
+   чёрная страница раскрывается из той же точки.
+   Чёрная → белая (музей): жалюзи — белые ламели поворачиваются
+   и закрывают экран, на белой странице так же открываются.
    Классы ставит JS; tt-playing ставится ещё в <head>, до отрисовки.
    ========================================================= */
+
+/* радиус «диафрагмы» — анимируемое свойство */
+@property --tt-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
 
 /* пока идёт переход — экран закрыт, анимации страницы ждут */
 html.tt-dark::after,
@@ -1640,6 +1647,16 @@ html.tt-playing .tt::after {
   animation-play-state: running !important;
 }
 
+/* пришли переходом: первый экран уже на месте, чтобы диафрагма
+   или жалюзи открывали готовую страницу (логотип рисуется как обычно) */
+html.tt-arrived .hero__photo img,
+html.tt-arrived .hero__buy,
+html.tt-arrived .hero__ticket,
+html.tt-arrived .header__menu li,
+html.tt-arrived .header__rent {
+  animation: none;
+}
+
 .tt {
   position: fixed;
   inset: 0;
@@ -1647,73 +1664,78 @@ html.tt-playing .tt::after {
   pointer-events: none;
 }
 
-/* ---- уход с белой: темнота от кнопки + мигание лампы ---- */
-.tt--to-dark {
-  background: var(--c-black);
-  clip-path: circle(0 at var(--cx) var(--cy));
-  animation:
-    tt-spread 0.5s cubic-bezier(0.7, 0, 0.3, 1) forwards,
-    tt-flicker-off 0.5s linear;
+/* ---- диафрагма: чёрное поле с круглым «окном» и оранжевым ободком ---- */
+.tt--iris {
+  --tt-rim: max(5px, calc(8 * var(--u)));
+  background: radial-gradient(circle at var(--cx, 50%) var(--cy, 50%),
+    transparent var(--tt-r),
+    var(--c-orange) calc(var(--tt-r) + 0.5px),
+    var(--c-orange) calc(var(--tt-r) + var(--tt-rim)),
+    var(--c-black) calc(var(--tt-r) + var(--tt-rim) + 0.5px));
 }
 
-/* ---- уход с чёрной: свет от кнопки + лампа загорается ---- */
-.tt--to-light {
-  background: radial-gradient(circle at var(--cx) var(--cy), #fff 0%, #fff6e6 55%, #fff 100%);
-  clip-path: circle(0 at var(--cx) var(--cy));
-  animation:
-    tt-spread 0.42s cubic-bezier(0.6, 0, 0.3, 1) 0.08s forwards,
-    tt-flicker-on 0.5s linear;
+/* уход с белой: окно сжимается до точки */
+.tt--iris-close {
+  animation: tt-iris-close 0.55s cubic-bezier(0.55, 0, 0.45, 1) forwards;
 }
 
-@keyframes tt-spread {
-  to { clip-path: circle(150vmax at var(--cx) var(--cy)); }
+/* приход на чёрную: окно раскрывается из той же точки */
+.tt--iris-open {
+  animation: tt-iris-open 0.7s cubic-bezier(0.3, 0, 0.2, 1) forwards;
 }
 
-@keyframes tt-flicker-off {
-  0%, 100% { opacity: 1; }
-  12% { opacity: 0.3; }
-  24% { opacity: 1; }
+@keyframes tt-iris-close {
+  from { --tt-r: var(--tt-rmax, 150vmax); }
+  to   { --tt-r: 0px; }
 }
 
-@keyframes tt-flicker-on {
-  0%   { opacity: 0; }
-  8%   { opacity: 0.85; }
-  14%  { opacity: 0.1; }
-  24%, 100% { opacity: 1; }
+@keyframes tt-iris-open {
+  from { --tt-r: 0px; }
+  to   { --tt-r: var(--tt-rmax, 150vmax); }
 }
 
-/* ---- вступление на чёрной: кадр «вспыхивает», как в проекторе ---- */
-.tt--projector {
-  background: var(--c-black);
-  animation: tt-projector 0.35s linear forwards;
+/* ---- жалюзи: ламели поворачиваются вокруг своей оси ---- */
+.tt--blinds {
+  display: flex;
+  flex-direction: column;
+  perspective: 1200px;
 }
 
-/* зерно плёнки на время вспышки */
-.tt--projector::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-  opacity: 0.14;
+.tt__slat {
+  flex: 1;
+  /* лёгкая «объёмность» ламели; в закрытом виде — почти белый экран */
+  background: linear-gradient(#FFFFFF 0%, #FFFFFF 70%, #F3EEE6 100%);
+  backface-visibility: hidden;
+  transform-origin: 50% 50%;
+  animation-duration: 0.36s;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
+  animation-fill-mode: both;
+  animation-delay: calc(var(--i) * 0.025s);
 }
 
-@keyframes tt-projector {
-  0%   { opacity: 1; background: var(--c-black); }
-  20%  { opacity: 1; background: var(--c-cream); }
-  38%  { opacity: 1; background: var(--c-black); }
-  52%  { opacity: 0.85; background: var(--c-cream); }
-  100% { opacity: 0; background: var(--c-black); }
+/* уход с чёрной: ламели закрываются сверху вниз */
+.tt--blinds-close .tt__slat {
+  animation-name: tt-slat-close;
 }
 
-/* ---- вступление на белой: страница проявляется ---- */
-.tt--fade-light {
-  background: #fff;
-  animation: tt-fade 0.35s var(--ease-soft) forwards;
+/* приход на белую: открываются (поворачиваются дальше) — видна страница */
+.tt--blinds-open .tt__slat {
+  animation-name: tt-slat-open;
+  animation-duration: 0.45s;
+  animation-delay: calc(0.05s + var(--i) * 0.03s);
 }
 
-@keyframes tt-fade {
-  from { opacity: 1; filter: none; }
-  to   { opacity: 0; }
+/* ребром ламель видна как тонкая линия — поэтому в начале она прозрачна */
+@keyframes tt-slat-close {
+  from { transform: rotateX(90deg); opacity: 0; }
+  20%  { opacity: 1; }
+  to   { transform: rotateX(0deg); opacity: 1; }
+}
+
+@keyframes tt-slat-open {
+  from { transform: rotateX(0deg); opacity: 1; }
+  80%  { opacity: 1; }
+  to   { transform: rotateX(-90deg); opacity: 0; }
 }
 
 /* ---------- меньше движения ---------- */
