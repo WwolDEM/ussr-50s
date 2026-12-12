@@ -370,26 +370,36 @@
   });
 
   /* ---------- План квартиры: комната → предметы справа ----------
-     Кнопка [data-room="id"] показывает панель [data-room-panel="id"].
-     Срабатывает при наведении, фокусе с клавиатуры и клике/тапе.
-     Выбранная комната остаётся активной, пока не выбрана другая. */
+     Кнопка [data-room="id"] показывает панель [data-room-panel="id"] (главная)
+     или подсвечивает карточку локации [data-room-card="id id2"] («съёмки»:
+     одна карточка может объединять несколько комнат — тогда подсвечиваются
+     все их подписи на плане). Срабатывает при наведении, фокусе с клавиатуры
+     и клике/тапе. Выбранная комната остаётся активной, пока не выбрана другая. */
   var roomButtons = Array.prototype.slice.call(document.querySelectorAll('[data-room]'));
   var roomPanels = Array.prototype.slice.call(document.querySelectorAll('[data-room-panel]'));
   var roomCaptions = Array.prototype.slice.call(document.querySelectorAll('[data-room-caption]'));
+  var roomCards = Array.prototype.slice.call(document.querySelectorAll('[data-room-card]'));
   var currentRoom = null;
   var hoverTimer = null;
+
+  function cardRooms(card) {
+    return card.dataset.roomCard.split(/\s+/);
+  }
 
   function setRoom(id) {
     if (!id || id === currentRoom) return;
     var hasPanel = roomPanels.some(function (p) { return p.dataset.roomPanel === id; });
-    if (!hasPanel) return;
+    var card = roomCards.filter(function (c) { return cardRooms(c).indexOf(id) > -1; })[0];
+    if (!hasPanel && !card) return;
     currentRoom = id;
+    var group = card ? cardRooms(card) : [id];
 
     roomButtons.forEach(function (btn) {
-      var active = btn.dataset.room === id;
+      var active = group.indexOf(btn.dataset.room) > -1;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
+    roomCards.forEach(function (c) { c.classList.toggle('is-active', c === card); });
     roomPanels.forEach(function (panel) {
       var active = panel.dataset.roomPanel === id;
       panel.classList.toggle('is-active', active);
@@ -419,9 +429,75 @@
     });
   });
 
+  // наведение на карточку локации подсвечивает её комнаты на плане
+  roomCards.forEach(function (card) {
+    card.addEventListener('mouseenter', function () {
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(function () { setRoom(cardRooms(card)[0]); }, 80);
+    });
+    card.addEventListener('mouseleave', function () { clearTimeout(hoverTimer); });
+  });
+
   // ссылка вида index.html?room=kitchen#interior сразу открывает нужную комнату
   var fromUrl = new URLSearchParams(location.search).get('room');
   var initial = roomButtons.filter(function (b) { return b.classList.contains('is-active'); })[0];
   setRoom(fromUrl);
   if (!currentRoom && initial) setRoom(initial.dataset.room);
+
+  /* ---------- Заявка на съёмку ----------
+     Ссылки [data-request] (mailto) открывают форму <dialog id="request">.
+     Отправка собирает письмо и открывает почтовую программу —
+     сервера у сайта нет. Без JS или без <dialog> остаётся обычный mailto. */
+  var requestDialog = document.getElementById('request');
+
+  if (requestDialog && typeof requestDialog.showModal === 'function') {
+    var requestForm = requestDialog.querySelector('form');
+    var requestError = requestDialog.querySelector('.request__error');
+    var REQUEST_TO = 'museum50@mail.ru';
+
+    document.querySelectorAll('[data-request]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        setMenu(false);
+        requestError.hidden = true;
+        requestDialog.showModal();
+      });
+    });
+
+    // клик по затемнению вокруг формы — закрыть
+    requestDialog.addEventListener('click', function (e) {
+      if (e.target === requestDialog) requestDialog.close();
+    });
+
+    requestForm.addEventListener('submit', function (e) {
+      var submitter = e.submitter;
+      if (submitter && submitter.value === 'cancel') return; // кнопка «×»
+      e.preventDefault();
+      var f = {};
+      ['name', 'contact', 'format', 'date', 'message'].forEach(function (n) {
+        f[n] = requestForm.querySelector('[name="' + n + '"]');
+      });
+      var name = f.name.value.trim();
+      var contact = f.contact.value.trim();
+      if (!name || !contact) {
+        requestError.hidden = false;
+        (name ? f.contact : f.name).focus();
+        return;
+      }
+      var lines = [
+        'Имя: ' + name,
+        'Контакт: ' + contact,
+        'Формат: ' + f.format.value,
+        'Дата и время: ' + (f.date.value.trim() || '—'),
+        '',
+        f.message.value.trim()
+      ];
+      var href = 'mailto:' + REQUEST_TO +
+        '?subject=' + encodeURIComponent('Заявка на съёмку — ' + f.format.value) +
+        '&body=' + encodeURIComponent(lines.join('\n').trim());
+      requestDialog.close();
+      window.location.href = href;
+    });
+  }
 })();

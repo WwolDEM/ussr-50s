@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Съёмки и аренда — музей-квартира «СССР 50-е»</title>
+  <meta name="description" content="Подлинная квартира 1950-х в Доме с лампочкой: аренда для фото- и видеосъёмок от 1 часа, мебель и декор входят в стоимость.">
+  <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <meta name="theme-color" content="#000000">
+  <script>document.documentElement.classList.add("js");if("scrollRestoration" in history)history.scrollRestoration="manual";try{var t=sessionStorage.getItem("theme-transition");if(t){document.documentElement.classList.add("tt-playing","tt-"+t)}}catch(e){}</script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/adaptive.css">
+  <link rel="stylesheet" href="css/shoots.css">
+</head>
+<!-- Вторая страница: «съёмки и аренда» (для съёмочных групп и фотографов).
+     Тема — data-theme="dark" на <html>. Шапка, футер, кнопки, «капсулы», план квартиры
+     и контакты — общие компоненты из css/style.css и css/adaptive.css;
+     новое для этой страницы — в css/shoots.css. -->
+<body>
+
+<!-- Общие SVG-определения: маски-«капсулы» первого экрана и карты -->
+<svg class="visually-hidden" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <clipPath id="clip-hero" clipPathUnits="objectBoundingBox">
+      <path transform="scale(0.000546150 0.001216964) matrix(0 -1 1 0 0 821.717)" d="M 410.840770123492 0 C 184.3199172624157 0 0 184.30869681145276 0 410.8157602451067 L 0 1450.6843488324942 L 0 1559.9265794501393 L 244.72311225468843 1559.9265794501393 C 253.87725522537372 1710.9430760934886 379.6671887320806 1831 532.9549045690425 1831 C 686.2426204060043 1831 821.7169189453125 1701.4714107195935 821.7169189453125 1542.2555639737552 L 821.7169189453125 410.8157602451067 C 821.7169189453125 184.30869681145276 637.3969747174256 0 410.840770123492 0 Z"/>
+    </clipPath>
+    <clipPath id="clip-map" clipPathUnits="objectBoundingBox">
+      <path transform="scale(0.000933707 0.001017294)" d="M 491.6987551736102 0.042281389277760636 C 220.59610550430705 0.042281389277760636 0 220.53974688615415 0 491.5211613403215 C 0 762.5448662169911 220.59610550430705 983.0000000000001 491.6987551736102 983.0000000000001 L 1305.5567256398108 983.0000000000001 L 1305.5567256398108 940.7186097771768 L 1305.5567256398108 690.2436953875913 C 1486.3059339124236 679.2928156827841 1630 528.8133623555964 1630 345.43897747535124 C 1630 162.06459259510603 1486.3059339124236 11.669663346155664 1305.5567256398108 0.7187836413484988 L 1305.5567256398108 0 L 491.6987551736102 0 L 491.6987551736102 0.042281389277760636 Z"/>
+    </clipPath>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<div class="page page--shoots">
+
+  <!-- 01 шапка -->
+  <header class="header">
+    <a data-theme-link="light" class="header__logo" href="index.html" aria-label="Музей-квартира «СССР 50-е», на главную">
+      <svg class="logo" viewBox="360 274 621.07 288.15" fill="none" role="img" aria-hidden="true" focusable="false"><g class="logo__shapes"><path class="logo__shape" style="--i:2" d="M677.968 443.18C677.968 500.94 724.958 547.92 782.708 547.92H804.968V338.44H782.708C724.948 338.44 677.968 385.43 677.968 443.18Z" fill="#EF6406"/><path class="logo__shape" style="--i:0" d="M412.498 443.18C412.498 500.94 459.488 547.93 517.238 547.93H596.228C558.258 528.37 532.228 488.76 532.228 443.19C532.228 397.62 558.258 358.01 596.228 338.45H517.238C459.488 338.44 412.498 385.43 412.498 443.18Z" fill="#EF6406"/><path class="logo__shape" style="--i:1" d="M664.968 443.18C664.968 397.61 690.998 358 728.968 338.44H649.978C592.218 338.44 545.238 385.43 545.238 443.18C545.238 500.93 592.228 547.92 649.978 547.92H728.968C690.998 528.36 664.968 488.75 664.968 443.18Z" fill="#EF6406"/><path class="logo__shape" style="--i:3" d="M907.578 408.64C907.578 369.93 876.088 338.44 837.378 338.44H817.968V547.93H830.878V478.84H837.378C876.088 478.84 907.578 447.35 907.578 408.64Z" fill="#EF6406"/></g><g class="logo__word"><path d="M556.278 325.33V284.87H566.068L579.318 321.34L592.568 284.87H602.358V325.33H596.888V289.61L583.928 325.33H574.708L561.748 289.61V325.33H556.278Z" fill="black"/><path d="M614.618 284.87L627.118 307.99H620.898L608.398 284.87H614.618ZM618.308 325.33L639.158 284.87H645.498L624.648 325.33H618.308Z" fill="black"/><path d="M654.708 312.15C654.708 318.51 658.218 321.05 666.978 321.05C674.008 321.05 676.428 319.43 676.428 314.63C676.428 309.02 673.088 307.12 663.008 307.12V301.92C672.688 301.92 675.388 300.53 675.388 295.56C675.388 290.59 672.908 288.97 666.288 288.97C658.398 288.97 655.398 291.51 655.398 298.28H649.638C649.638 289.44 656.148 283.77 666.288 283.77C675.328 283.77 681.608 288.28 681.608 294.7C681.608 299.44 678.208 303.95 674.698 304V305.04C678.788 305.1 682.648 309.89 682.648 314.87C682.648 321.57 675.678 326.49 666.058 326.49C655.688 326.49 648.948 320.82 648.948 312.16H654.708V312.15Z" fill="black"/><path d="M692.729 325.33V284.87H720.949V290.07H698.199V302.21H718.069V307.41H698.199V319.55H721.529V325.33H692.729Z" fill="black"/><path d="M731.608 284.87H737.078V321.81L755.218 284.87H765.008V325.33H759.538V288.39L741.398 325.33H731.608V284.87ZM742.488 274C742.488 276.72 744.278 277.93 748.308 277.93C752.338 277.93 754.068 276.71 754.068 274H760.408C760.408 278.63 755.278 281.98 748.258 281.98C741.238 281.98 736.168 278.63 736.168 274H742.508H742.488Z" fill="black"/></g><g class="logo__age"><path d="M849.388 534.8C849.388 540.06 852.568 542.37 859.788 542.37C867.008 542.37 868.628 540.29 868.628 533.18C868.628 526.07 866.658 523.64 861.118 523.64C855.578 523.64 850.598 526.01 850.598 528.49H844.938V506.29H872.798V511.49H850.428V522.82C852.448 519.81 856.148 518.14 860.488 518.14C868.808 518.14 874.418 524.21 874.418 533.11C874.418 542.01 868.638 547.91 859.388 547.91C850.138 547.91 843.898 542.42 843.898 534.79H849.388V534.8Z" fill="black"/><path d="M883.089 526.54C883.089 513.71 889.789 505.15 899.909 505.15C910.029 505.15 916.609 513.59 916.609 526.48C916.609 539.37 909.959 547.92 899.909 547.92C889.859 547.92 883.089 539.37 883.089 526.53V526.54ZM888.869 526.48C888.869 537.46 892.449 542.72 899.849 542.72C907.249 542.72 910.829 537.46 910.829 526.54C910.829 515.62 907.249 510.35 899.789 510.35C892.329 510.35 888.869 515.55 888.869 526.48Z" fill="black"/><path d="M925.288 528.85H942.628V534.05H925.288V528.85Z" fill="black"/><path d="M965.288 516.71C974.708 516.71 981.068 523.01 981.068 533.36V533.65H955.408C955.698 540.64 958.758 543.59 966.048 543.59C971.078 543.59 973.678 542.14 974.718 538.39L980.328 538.91C978.598 544.8 973.738 547.93 966.338 547.93C955.938 547.93 949.578 541.69 949.578 532.32C949.578 522.95 955.878 516.71 965.298 516.71H965.288ZM974.998 529.14C974.128 523.36 971.068 521.05 965.288 521.05C959.508 521.05 956.268 523.48 955.518 529.14H974.998Z" fill="black"/></g><g class="logo__script"><path class="logo__stroke" pathLength="1" style="--t:0.000s;--dur:0.079s" d="M362.802 445.378L426.728 436.797L402.597 502.096" stroke-width="6" stroke-miterlimit="10" stroke="black"/><path class="logo__stroke" pathLength="1" style="--t:0.079s;--dur:0.085s" d="M477.767 407.026C477.767 407.026 468.944 443.229 414.639 476.304C414.639 476.304 442.405 497.522 456.367 503.373" stroke-width="6" stroke-miterlimit="10" stroke="black"/><path class="logo__stroke" pathLength="1" style="--t:0.164s;--dur:0.236s" d="M480.908 446.955C480.908 446.955 530.819 429.173 541.825 391.485C552.83 353.798 516.193 374.373 495.686 412.471C475.179 450.568 468.677 495.34 474.906 497.037C481.134 498.735 502.98 472.619 493.423 451.749C493.423 451.749 511.728 460.034 540.421 443.529C569.113 427.024 573.998 448.383 573.998 448.383" stroke-width="6" stroke-miterlimit="10" stroke="black"/><path class="logo__stroke" pathLength="1" style="--t:0.400s;--dur:0.476s" d="M540.43 443.529C540.43 443.529 515.736 459.351 521.413 489.601C522.879 497.434 557.405 464.449 564.518 444.872C564.518 444.872 548.635 480.707 553.919 484.831C559.194 488.955 608.282 432.556 613.588 410.722L564.09 553.861C564.09 553.861 592.939 470.453 623.463 433.033C640.661 411.957 640.551 421.32 633.251 439.211C625.952 457.101 618.806 470.221 620.778 473.438C622.436 476.145 654.857 446.477 665.085 437.015C665.666 436.476 666.554 437.139 666.203 437.846C661.707 446.933 651.644 471.017 660.64 489.302L687.599 416.397" stroke-width="6" stroke-miterlimit="10" stroke="black"/><path class="logo__stroke" pathLength="1" style="--t:0.876s;--dur:0.494s" d="M656.222 419.549C656.222 419.549 724.092 404.592 724.278 408.985C724.463 413.377 706.426 463.319 706.426 463.319C706.426 463.319 753.647 428.476 761.65 406.44L741.64 458.825C741.64 458.825 792.015 416.938 803.034 390.49L754.906 533.083C754.906 533.083 788.885 445.742 804.114 416.073C812.689 399.379 820.54 394.781 825.069 393.631C826.956 393.152 828.662 394.89 828.12 396.758L813.758 446.776C813.758 446.776 848.365 420.547 862.24 401.234C876.115 381.922 894.426 380.679 904.596 396.732" stroke-width="6" stroke-miterlimit="10" stroke="black"/><path class="logo__stroke" pathLength="1" style="--t:1.370s;--dur:0.130s" d="M858.372 406.205C858.372 406.205 845.063 428.43 848.226 442.818C849.544 448.822 889.45 412.575 894.545 395.434L881.532 439.78L948.96 427.787" stroke-width="6" stroke-miterlimit="10" stroke="black"/></g></svg>
+    </a>
+    <button class="header__burger" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+    <nav class="header__nav" id="site-menu" aria-label="Основное меню">
+      <ul class="header__menu">
+        <li><a data-theme-link="light" href="index.html">главная</a></li>
+        <li><a href="#shoots">съёмки в&nbsp;музее</a></li>
+        <li><a href="#lease">аренда</a></li>
+        <li><a href="#locations">локации</a></li>
+        <li><a href="#prices">стоимость</a></li>
+        <li><a href="#contacts">контакты</a></li>
+      </ul>
+    </nav>
+    <a data-theme-link="light" class="header__rent" href="index.html">для посетителей</a>
+  </header>
+
+  <main id="main">
+
+    <!-- 02 первый экран: радиола в «капсуле» -->
+    <section class="hero hero--shoots" id="top" aria-labelledby="hero-title">
+      <h1 class="visually-hidden" id="hero-title">Съёмки и аренда в&nbsp;музее-квартире «СССР 50-е»</h1>
+      <figure class="hero__photo">
+        <img src="assets/img/shoots-hero.webp" width="1831" height="822"
+             alt="Светящаяся шкала ламповой радиолы с названиями городов и клавишами диапазонов">
+      </figure>
+      <a data-theme-link="light" class="btn btn--outline hero__ticket" href="index.html#visit">купить билет</a>
+      <a data-request class="btn btn--orange hero__buy" href="mailto:museum50@mail.ru?subject=%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D1%81%D1%8A%D1%91%D0%BC%D0%BA%D1%83">оставить заявку <span class="arrow" aria-hidden="true">→</span></a>
+    </section>
+
+    <!-- 03 съёмки в музее (раскладка — как «о музее» на главной) -->
+    <section class="about about--shoots" id="shoots" aria-labelledby="shoots-title">
+      <svg class="about__decor decor" data-reveal="draw" aria-hidden="true" focusable="false" viewBox="0 0 458 1079" fill="none"><mask id="stroke0_433_300" maskUnits="userSpaceOnUse" x="-4.99184e-05" y="-0.539096" width="676" height="1080" fill="black"><rect fill="white" x="-4.99184e-05" y="-0.539096" width="676" height="1080"/><path d="M466.7 1073.96L466.7 988.461C548.6 988.461 584.6 938.961 584.6 826.461C584.6 719.361 552.2 688.761 441.5 688.761C331.7 688.761 293 719.361 293 805.761C293 890.361 329.9 969.561 368.6 969.561L368.6 1057.76L23 1057.76L22.9999 623.961L104 623.961L104 972.261L280.4 972.261C233.6 940.761 207.5 883.161 207.5 815.661C207.5 686.061 302 598.761 440.6 598.761C581.9 598.761 671 688.761 671 832.761C671 973.161 585.5 1073.96 466.7 1073.96ZM671 265.1C671 422.6 537.8 527 338 527C138.2 527 4.99995 422.6 4.99994 265.1C4.99993 108.5 136.4 4.99999 337.1 4.99998C538.7 4.99997 671 108.5 671 265.1ZM85.9999 266.9C85.9999 382.1 167 437 337.1 437C508.1 437 590 381.2 590 266C590 150.8 508.1 95 338 95C167.9 95 85.9999 150.8 85.9999 266.9Z"/></mask><path class="decor__line" pathLength="1" d="M466.7 1073.96L466.7 988.461C548.6 988.461 584.6 938.961 584.6 826.461C584.6 719.361 552.2 688.761 441.5 688.761C331.7 688.761 293 719.361 293 805.761C293 890.361 329.9 969.561 368.6 969.561L368.6 1057.76L23 1057.76L22.9999 623.961L104 623.961L104 972.261L280.4 972.261C233.6 940.761 207.5 883.161 207.5 815.661C207.5 686.061 302 598.761 440.6 598.761C581.9 598.761 671 688.761 671 832.761C671 973.161 585.5 1073.96 466.7 1073.96ZM671 265.1C671 422.6 537.8 527 338 527C138.2 527 4.99994 422.6 4.99994 265.1C4.99993 108.5 136.4 4.99996 337.1 4.99995C538.7 4.99994 671 108.5 671 265.1ZM85.9999 266.9C85.9999 382.1 167 437 337.1 437C508.1 437 590 381.2 590 266C590 150.8 508.1 95 338 95C167.9 95 85.9999 150.8 85.9999 266.9Z" stroke-width="10" stroke="#EF6406" mask="url(#stroke0_433_300)"/></svg>
+      <h2 data-reveal="title" class="h2 about__title" id="shoots-title">съёмки в музее</h2>
+      <p data-reveal="up" class="lead about__lead">музей-квартира «СССР 50-е» — пространство, где оживает история повседневной жизни советской эпохи</p>
+      <div data-reveal="up" class="text about__text1">
+        <p>Это частный проект Василия Баврина,<br>который с&nbsp;особой любовью и&nbsp;вниманием<br>к&nbsp;деталям воссоздал атмосферу 1950-х годов.</p>
+      </div>
+      <img data-reveal="develop" class="about__photo about__photo--desk" src="assets/img/shoots-desk.webp" width="791" height="542"
+           alt="Письменный стол у окна: печатные машинки, стопки книг, телефон и настольная лампа">
+      <div data-reveal="up" class="text about__text2">
+        <p>Пространство музея доступно для аренды под съёмки.<br>
+          Квартира наполнена мебелью, бытовой техникой и&nbsp;предметами декора эпохи советского союза 50-х годов.<br>
+          Все объекты достоверны и&nbsp;находятся в&nbsp;рабочем состоянии.</p>
+      </div>
+      <img data-reveal="develop" class="about__photo about__photo--skis" src="assets/img/shoots-skis.webp" width="455" height="678"
+           alt="Деревянные санки и старые лыжи у окна">
+      <img data-reveal="develop" class="about__photo about__photo--book" src="assets/img/shoots-moto.webp" width="291" height="172"
+           alt="Красный мотоцикл за приоткрытой дверью">
+      <p data-reveal="up" class="text about__text3">Все объекты на&nbsp;локации можно трогать и&nbsp;включать. Предметы и&nbsp;мебель также доступна для аренды отдельно от&nbsp;площадки.</p>
+    </section>
+
+    <!-- 04 аренда: оранжевая плашка-«билет» -->
+    <section class="lease" id="lease" aria-labelledby="lease-title">
+      <div data-reveal="fade" class="lease__card">
+        <h2 data-reveal="title" class="h2 lease__title" id="lease-title">аренда</h2>
+        <img data-reveal="develop" class="lease__photo" src="assets/img/shoots-lease.webp" width="767" height="542" loading="lazy"
+             alt="Печатные машинки и стопки книг на старинном письменном столе под лампой">
+        <h3 data-reveal="up" class="lease__heading">Условия аренды
+          <span class="lease__sub">для съёмочных групп и&nbsp;фотографов</span></h3>
+        <div data-reveal="up" class="text lease__text">
+          <p>Музей доступен для аренды под съёмки по&nbsp;предварительной договорённости и&nbsp;заключении договора. Площадка доступна для просмотра по&nbsp;предварительной записи.</p>
+          <p>Продолжительность аренды — от&nbsp;1&nbsp;часа.</p>
+          <p>Администратор обеспечивает доступ арендатора в&nbsp;зал строго только после подписания правил студии и&nbsp;акта о&nbsp;материальной ответственности, а&nbsp;также полной оплаты аренды. Пожалуйста, планируйте свое время с&nbsp;учетом этого требования.</p>
+          <p>Использование любых красящих веществ возможно только по&nbsp;согласованию с&nbsp;администрацией. По&nbsp;предварительной договорённости музей готов к&nbsp;незначительному преображению — покраска стен, перестановка мебели и&nbsp;др.</p>
+          <p>Запрещено зажигать и&nbsp;использовать свечи, дымовые шашки, бенгальские огни.</p>
+          <p>В&nbsp;случае порчи мебели и&nbsp;других предметов декора на&nbsp;площадке — предусмотрен денежный штраф, размер которого будет прописан в&nbsp;договоре.</p>
+        </div>
+        <a data-reveal="up" data-request class="btn btn--black lease__btn" href="mailto:museum50@mail.ru?subject=%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D1%81%D1%8A%D1%91%D0%BC%D0%BA%D1%83">оставить заявку <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- 05 локации (раскладка — как «интерьер» на главной; план квартиры — общий компонент) -->
+    <section class="interior interior--shoots" id="locations" aria-labelledby="locations-title">
+      <h2 data-reveal="title" class="h2 interior__title" id="locations-title">локации</h2>
+      <div data-reveal="up" class="text interior__intro">
+        <p><b>Каждая комната музея-квартиры «СССР 50-е» — маленькое путешествие в&nbsp;прошлое, где мебель, техника и&nbsp;предметы быта бережно сохраняют эстетику советской эпохи.</b></p>
+        <p class="gap-2">Здесь знакомые детали соседствуют с&nbsp;необычными коллекционными находками, за&nbsp;каждой из&nbsp;которых скрывается своя история. Особое место занимают редкие экспонаты, позволяющие по-новому взглянуть на&nbsp;повседневную жизнь того времени.</p>
+      </div>
+      <img data-reveal="develop" class="interior__strip" src="assets/img/interior-strip.webp" width="1105" height="255"
+           alt="Фарфоровые статуэтки на каминной полке: всадник на коне, часы и бульдог">
+
+      <figure data-reveal="plan" class="plan">
+        <img class="plan__img" src="assets/svg/floorplan-walls.svg" width="998" height="1049"
+             alt="План квартиры: балкон, кухня, спальня, ванная, коридор, санузел, гостиная и прихожая.">
+        <figcaption class="plan__note">
+          <p>Площадь квартиры — 56&nbsp;м²<br>С&nbsp;подробной планировкой музея-квартиры можно ознакомиться</p>
+          <a data-theme-link="light" class="btn btn--orange plan__note-btn" href="index.html#interior">здесь</a>
+        </figcaption>
+        <div class="plan__rooms" role="group" aria-label="Комнаты: наведите или нажмите, чтобы найти локацию в списке">
+          <button class="plan__room plan__room--balcony plan__room--h" type="button" data-room="balcony" aria-controls="loc-balcony" aria-pressed="false">балкон</button>
+          <button class="plan__room plan__room--kitchen plan__room--h" type="button" data-room="kitchen" aria-controls="loc-kitchen" aria-pressed="false">кухня</button>
+          <button class="plan__room plan__room--bedroom plan__room--h" type="button" data-room="bedroom" aria-controls="loc-bedroom" aria-pressed="false">спальня</button>
+          <button class="plan__room plan__room--corridor plan__room--up" type="button" data-room="corridor" aria-controls="loc-hall" aria-pressed="false">коридор</button>
+          <button class="plan__room plan__room--bathroom plan__room--down" type="button" data-room="bathroom" aria-controls="loc-bath" aria-pressed="false">ванная</button>
+          <button class="plan__room plan__room--toilet plan__room--down" type="button" data-room="toilet" aria-controls="loc-bath" aria-pressed="false">с/у</button>
+          <button class="plan__room plan__room--living plan__room--up is-active" type="button" data-room="living" aria-controls="loc-living" aria-pressed="true">гостиная</button>
+          <button class="plan__room plan__room--hall plan__room--h" type="button" data-room="hall" aria-controls="loc-hall" aria-pressed="false">прихожая</button>
+        </div>
+      </figure>
+
+      <div class="loc-cards">
+        <p data-reveal="up" class="text loc-cards__intro"><b>Квартира состоит из&nbsp;нескольких комнат-локаций:</b></p>
+        <article class="loc-card loc-card--hall" id="loc-hall" data-room-card="hall corridor">
+          <!-- ЗАГЛУШКА: текст комнаты в макете шаблонный -->
+          <img data-reveal="develop" class="loc-card__photo" src="assets/img/loc-hall.webp" width="273" height="269" loading="lazy"
+               alt="Длинный коридор с паркетом «ёлочкой» и деревянными дверями">
+          <div data-reveal="up" class="text loc-card__body">
+            <h3 class="loc-card__title">Прихожая и&nbsp;коридор:</h3>
+            <p>Здесь знакомые детали соседствуют с&nbsp;необычными коллекционными находками, за&nbsp;каждой из&nbsp;которых скрывается своя история. Особое место занимают редкие экспонаты, позволяющие по-новому взглянуть на&nbsp;повседневную жизнь того времени.</p>
+          </div>
+        </article>
+        <article class="loc-card loc-card--bath" id="loc-bath" data-room-card="bathroom toilet">
+          <!-- ЗАГЛУШКА: текст комнаты в макете шаблонный -->
+          <img data-reveal="develop" class="loc-card__photo" src="assets/img/loc-bath.webp" width="296" height="323" loading="lazy"
+               alt="Ванная с газовой колонкой над ванной и белой кафельной плиткой">
+          <div data-reveal="up" class="text loc-card__body">
+            <h3 class="loc-card__title">Ванная комната и&nbsp;санузел:</h3>
+            <p>Здесь знакомые детали соседствуют с&nbsp;необычными коллекционными находками, за&nbsp;каждой из&nbsp;которых скрывается своя история. Особое место занимают редкие экспонаты, позволяющие по-новому взглянуть на&nbsp;повседневную жизнь того времени.</p>
+          </div>
+        </article>
+        <article class="loc-card loc-card--kitchen" id="loc-kitchen" data-room-card="kitchen">
+          <!-- ЗАГЛУШКА: текст комнаты в макете шаблонный -->
+          <img data-reveal="develop" class="loc-card__photo" src="assets/img/loc-kitchen.webp" width="272" height="269" loading="lazy"
+               alt="Старая газовая плита с духовкой, алюминиевой кастрюлей и чайником">
+          <div data-reveal="up" class="text loc-card__body">
+            <h3 class="loc-card__title">Кухня:</h3>
+            <p>Здесь знакомые детали соседствуют с&nbsp;необычными коллекционными находками, за&nbsp;каждой из&nbsp;которых скрывается своя история. Особое место занимают редкие экспонаты, позволяющие по-новому взглянуть на&nbsp;повседневную жизнь того времени.</p>
+          </div>
+        </article>
+        <article class="loc-card loc-card--living is-active" id="loc-living" data-room-card="living">
+          <img data-reveal="develop" class="loc-card__photo" src="assets/img/loc-living.webp" width="272" height="269" loading="lazy"
+               alt="Круглый стол с цветочной скатертью и хрустальным графином у окна">
+          <div data-reveal="up" class="text loc-card__body">
+            <h3 class="loc-card__title">Гостиная:</h3>
+            <p>Сердце квартиры, где звучат мелодии из&nbsp;радиолы и&nbsp;оживает музыка старинного пианино F.&nbsp;Mühlbach. Здесь уютный диван располагает к&nbsp;душевным беседам, книжный шкаф хранит целую коллекцию историй, а&nbsp;за&nbsp;столом с&nbsp;угощениями собираются гости.</p>
+          </div>
+        </article>
+        <article class="loc-card loc-card--bedroom" id="loc-bedroom" data-room-card="bedroom">
+          <!-- ЗАГЛУШКА: текст комнаты в макете шаблонный -->
+          <img data-reveal="develop" class="loc-card__photo" src="assets/img/loc-bedroom.webp" width="272" height="268" loading="lazy"
+               alt="Печатная машинка Underwood на письменном столе">
+          <div data-reveal="up" class="text loc-card__body">
+            <h3 class="loc-card__title">Спальня:</h3>
+            <p>Здесь знакомые детали соседствуют с&nbsp;необычными коллекционными находками, за&nbsp;каждой из&nbsp;которых скрывается своя история. Особое место занимают редкие экспонаты, позволяющие по-новому взглянуть на&nbsp;повседневную жизнь того времени.</p>
+          </div>
+        </article>
+        <article class="loc-card loc-card--balcony" id="loc-balcony" data-room-card="balcony">
+          <!-- ЗАГЛУШКА: текст комнаты в макете шаблонный -->
+          <img data-reveal="develop" class="loc-card__photo" src="assets/img/loc-balcony.webp" width="271" height="272" loading="lazy"
+               alt="Велосипед под потолком, шезлонг и старые вещи на балконе">
+          <div data-reveal="up" class="text loc-card__body">
+            <h3 class="loc-card__title">Балкон:</h3>
+            <p>Здесь знакомые детали соседствуют с&nbsp;необычными коллекционными находками, за&nbsp;каждой из&nbsp;которых скрывается своя история. Особое место занимают редкие экспонаты, позволяющие по-новому взглянуть на&nbsp;повседневную жизнь того времени.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 06 стоимость (оранжевая плашка — общий компонент .rental, как на главной) -->
+    <section class="rental rental--prices" id="prices" aria-labelledby="prices-title">
+      <div data-reveal="fade" class="rental__bg" aria-hidden="true"></div>
+      <h2 data-reveal="title" class="h2 h2--sm rental__title" id="prices-title">стоимость</h2>
+      <div data-reveal="up" class="rental__text">
+        <p>Аренда музея-квартиры для фото и&nbsp;видеосъёмок доступна от&nbsp;1&nbsp;часа.</p>
+        <p>Предметы мебели и&nbsp;декора входят в&nbsp;стоимость аренды.</p>
+        <p>Стоимость 1&nbsp;часа аренды в&nbsp;выходные дни повышается на&nbsp;200&nbsp;руб.</p>
+      </div>
+      <ul data-reveal="up" class="rental__prices">
+        <li>фотосъёмка — 2&nbsp;500&nbsp;₽ / час</li>
+      </ul>
+      <a data-reveal="up" data-request class="btn btn--black rental__btn" href="mailto:museum50@mail.ru?subject=%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D1%81%D1%8A%D1%91%D0%BC%D0%BA%D1%83">оставить заявку <span class="arrow" aria-hidden="true">→</span></a>
+      <img data-reveal="zoom" class="rental__photo" src="assets/img/rental-typewriters.webp" width="760" height="880" loading="lazy"
+           alt="Печатные машинки и стопки книг на старинном письменном столе">
+    </section>
+
+    <!-- 07 FAQ: раскрывающиеся списки на <details>, без JS -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <h2 data-reveal="title" class="h2 h2--sm faq__title" id="faq-title">faq</h2>
+      <div class="faq__list">
+        <div class="faq__col">
+          <details data-reveal="up" class="faq__item">
+            <summary class="faq__q">
+              <span class="faq__num" aria-hidden="true">01</span>
+              <span class="faq__text">Можно ли отдельно арендовать предмет мебели?</span>
+              <svg class="faq__chevron" viewBox="0 0 63 36" aria-hidden="true" focusable="false"><path d="M2.12 2.12l29 29 29-29"/></svg>
+            </summary>
+            <p class="faq__a">Да, предметы и&nbsp;мебель доступны для аренды отдельно от&nbsp;площадки.</p>
+          </details>
+          <details data-reveal="up" class="faq__item">
+            <summary class="faq__q">
+              <span class="faq__num" aria-hidden="true">02</span>
+              <span class="faq__text">Есть ли у&nbsp;музея парковка?</span>
+              <svg class="faq__chevron" viewBox="0 0 63 36" aria-hidden="true" focusable="false"><path d="M2.12 2.12l29 29 29-29"/></svg>
+            </summary>
+            <!-- ЗАГЛУШКА: ответа нет в макете -->
+            <p class="faq__a">Ответ появится позже. Пока можно уточнить у&nbsp;администратора: <a href="tel:+79031283606">+7(903)128-36-06</a>, <a href="mailto:museum50@mail.ru">museum50@mail.ru</a>.</p>
+          </details>
+          <details data-reveal="up" class="faq__item">
+            <summary class="faq__q">
+              <span class="faq__num" aria-hidden="true">03</span>
+              <span class="faq__text">Входит ли мебель<br>в&nbsp;стоимость аренды?</span>
+              <svg class="faq__chevron" viewBox="0 0 63 36" aria-hidden="true" focusable="false"><path d="M2.12 2.12l29 29 29-29"/></svg>
+            </summary>
+            <p class="faq__a">Да, предметы мебели и&nbsp;декора входят в&nbsp;стоимость аренды.</p>
+          </details>
+        </div>
+        <div class="faq__col">
+          <details data-reveal="up" class="faq__item">
+            <summary class="faq__q">
+              <span class="faq__num" aria-hidden="true">04</span>
+              <span class="faq__text">Есть ли на&nbsp;площадке техническое оборудование?</span>
+              <svg class="faq__chevron" viewBox="0 0 63 36" aria-hidden="true" focusable="false"><path d="M2.12 2.12l29 29 29-29"/></svg>
+            </summary>
+            <!-- ЗАГЛУШКА: ответа нет в макете -->
+            <p class="faq__a">Ответ появится позже. Пока можно уточнить у&nbsp;администратора: <a href="tel:+79031283606">+7(903)128-36-06</a>, <a href="mailto:museum50@mail.ru">museum50@mail.ru</a>.</p>
+          </details>
+          <details data-reveal="up" class="faq__item">
+            <summary class="faq__q">
+              <span class="faq__num" aria-hidden="true">05</span>
+              <span class="faq__text">Нужен ли залог?</span>
+              <svg class="faq__chevron" viewBox="0 0 63 36" aria-hidden="true" focusable="false"><path d="M2.12 2.12l29 29 29-29"/></svg>
+            </summary>
+            <!-- ЗАГЛУШКА: ответа нет в макете -->
+            <p class="faq__a">Ответ появится позже. Пока можно уточнить у&nbsp;администратора: <a href="tel:+79031283606">+7(903)128-36-06</a>, <a href="mailto:museum50@mail.ru">museum50@mail.ru</a>.</p>
+          </details>
+          <details data-reveal="up" class="faq__item">
+            <summary class="faq__q">
+              <span class="faq__num" aria-hidden="true">06</span>
+              <span class="faq__text">Можно ли шуметь на&nbsp;площадке?</span>
+              <svg class="faq__chevron" viewBox="0 0 63 36" aria-hidden="true" focusable="false"><path d="M2.12 2.12l29 29 29-29"/></svg>
+            </summary>
+            <!-- ЗАГЛУШКА: ответа нет в макете -->
+            <p class="faq__a">Ответ появится позже. Пока можно уточнить у&nbsp;администратора: <a href="tel:+79031283606">+7(903)128-36-06</a>, <a href="mailto:museum50@mail.ru">museum50@mail.ru</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 контакты (общий компонент) -->
+    <section class="contacts" id="contacts" aria-labelledby="contacts-title">
+      <svg class="contacts__decor decor" data-reveal="draw" aria-hidden="true" focusable="false" viewBox="0 0 350 1318" fill="none"><mask id="stroke0_433_66" maskUnits="userSpaceOnUse" x="-326" y="-0.585971" width="676" height="1857" fill="black"><rect fill="white" x="-326" y="-0.585971" width="676" height="1857"/><path d="M11.1 1850.91C-187.8 1850.91 -321 1720.41 -321 1526.91C-321 1393.71 -258 1295.61 -141.9 1246.11L-129.3 1335.21C-196.8 1368.51 -231 1425.21 -231 1502.61L-231 1551.21C-231 1670.91 -150.9 1753.71 -33 1753.71L57 1753.71C174.9 1753.71 255 1670.91 255 1551.21L255 1502.61C255 1410.81 206.4 1340.61 126.3 1316.31L138.9 1227.21C268.5 1270.41 345 1381.11 345 1526.91C345 1720.41 210.9 1850.91 11.1 1850.91ZM11.0999 1182.21C-187.8 1182.21 -321 1051.71 -321 858.207C-321 725.007 -258 626.907 -141.9 577.407L-129.3 666.507C-196.8 699.807 -231 756.507 -231 833.907L-231 882.507C-231 1002.21 -150.9 1085.01 -33 1085.01L57 1085.01C174.9 1085.01 255 1002.21 255 882.507L255 833.907C255 742.107 206.4 671.907 126.3 647.607L138.9 558.507C268.5 601.707 345 712.407 345 858.207C345 1051.71 210.9 1182.21 11.0999 1182.21ZM327 405.5L327 491L-303 491L-303 238.1C-303 63.5 -258 4.99999 -123.9 4.99999C11.0999 4.99998 56.9999 63.5 56.9999 238.1L56.9999 405.5L327 405.5ZM-226.5 405.5L-19.5001 405.5L-19.5001 270.5C-19.5001 137.3 -44.7001 95 -123 95C-201.3 95 -226.5 137.3 -226.5 270.5L-226.5 405.5Z"/></mask><path class="decor__line" pathLength="1" d="M11.1 1850.91C-187.8 1850.91 -321 1720.41 -321 1526.91C-321 1393.71 -258 1295.61 -141.9 1246.11L-129.3 1335.21C-196.8 1368.51 -231 1425.21 -231 1502.61L-231 1551.21C-231 1670.91 -150.9 1753.71 -33 1753.71L57 1753.71C174.9 1753.71 255 1670.91 255 1551.21L255 1502.61C255 1410.81 206.4 1340.61 126.3 1316.31L138.9 1227.21C268.5 1270.41 345 1381.11 345 1526.91C345 1720.41 210.9 1850.91 11.1 1850.91ZM11.1 1182.21C-187.8 1182.21 -321 1051.71 -321 858.207C-321 725.007 -258 626.907 -141.9 577.407L-129.3 666.507C-196.8 699.807 -231 756.507 -231 833.907L-231 882.507C-231 1002.21 -150.9 1085.01 -33 1085.01L57 1085.01C174.9 1085.01 255 1002.21 255 882.507L255 833.907C255 742.107 206.4 671.907 126.3 647.607L138.9 558.507C268.5 601.707 345 712.407 345 858.207C345 1051.71 210.9 1182.21 11.1 1182.21ZM327 405.5L327 491L-303 491L-303 238.1C-303 63.5 -258 4.99995 -123.9 4.99995C11.0999 4.99994 56.9999 63.4999 56.9999 238.1L56.9999 405.5L327 405.5ZM-226.5 405.5L-19.5001 405.5L-19.5001 270.5C-19.5001 137.3 -44.7001 95 -123 95C-201.3 95 -226.5 137.3 -226.5 270.5L-226.5 405.5Z" stroke-width="10" stroke="#EF6406" mask="url(#stroke0_433_66)"/></svg>
+      <h2 data-reveal="title" class="h2 contacts__title" id="contacts-title">контакты</h2>
+      <address data-reveal="up" class="contacts__address">2-я Парковая улица,<br>дом&nbsp;18, кв.&nbsp;1</address>
+      <div data-reveal="up" class="text contacts__route">
+        <p><b>как добраться</b></p>
+        <p>от&nbsp;станции метро «Измайловская» (Арбатско-Покровская линия) воспользуйтесь выходом №&nbsp;7 к&nbsp;2-й Парковой улице</p>
+        <p>пройдите по&nbsp;улице до&nbsp;дома №&nbsp;18 — знаменитого «Дома с&nbsp;лампочкой»</p>
+      </div>
+      <p data-reveal="up" class="contacts__links">
+        <a href="tel:+79031283606">+7(903)128-36-06</a><br>
+        <a href="mailto:museum50@mail.ru">museum50@mail.ru</a>
+      </p>
+      <div data-reveal="zoom" class="contacts__map">
+        <!-- Яндекс.Карта (JavaScript API) подгружается, когда блок доходит до экрана — см. js/main.js -->
+        <div class="contacts__map-canvas" data-yandex-map data-lat="55.791436" data-lon="37.782120"
+             role="region" aria-label="Карта: Дом с лампочкой, 2-я Парковая улица, 18"></div>
+        <a class="contacts__map-fallback" href="https://yandex.ru/maps/org/dom_s_lampochkoy/74046052215/" target="_blank" rel="noopener">открыть на&nbsp;Яндекс Картах <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 09 футер (общий, кремовый на обеих страницах) -->
+  <footer class="footer">
+    <a data-theme-link="light" data-reveal="up" class="footer__logo" href="index.html" aria-label="Музей-квартира «СССР 50-е», на главную">
+      <img src="assets/svg/logo.svg" alt="" width="269" height="125">
+    </a>
+    <nav data-reveal="up" class="footer__nav" aria-label="Меню в подвале">
+      <ul class="footer__col">
+        <li><a data-theme-link="light" href="index.html#about">о музее</a></li>
+        <li><a data-theme-link="light" href="index.html#residents">личности</a></li>
+        <li><a data-theme-link="light" href="index.html#interior">интерьер</a></li>
+        <li><a data-theme-link="light" href="index.html#events">события</a></li>
+      </ul>
+      <ul class="footer__col footer__col--2">
+        <li><a data-theme-link="light" href="index.html#visit">посещение</a></li>
+        <li><a href="#top">съёмки и аренда</a></li>
+        <li><a href="#contacts">контакты</a></li>
+      </ul>
+    </nav>
+    <div data-reveal="up" class="footer__contacts">
+      <a href="tel:+79031283606">+7(903)128-36-06</a>
+      <a href="mailto:museum50@mail.ru">museum50@mail.ru</a>
+      <p class="footer__addr">2-я Парковая ул., 18, кв.&nbsp;1<br>м.&nbsp;Измайловская, выход №7</p>
+    </div>
+    <hr class="footer__line">
+    <p class="footer__copy">© музей-квартира «СССР 50-е», 2026</p>
+    <a class="footer__privacy" href="#">политика конфиденциальности</a>
+  </footer>
+
+</div>
+
+<!-- Заявка на съёмку: простая форма. Отправка открывает почтовую программу
+     с готовым письмом на museum50@mail.ru (сервера у сайта нет).
+     Без JS кнопки «оставить заявку» — обычные ссылки mailto. -->
+<dialog class="request" id="request" aria-labelledby="request-title">
+  <form class="request__form" method="dialog" novalidate>
+    <button class="request__close" type="submit" value="cancel" formnovalidate aria-label="Закрыть">×</button>
+    <h2 class="request__title" id="request-title">заявка на&nbsp;съёмку</h2>
+    <p class="request__lead">Расскажите, что вы&nbsp;планируете снимать, — администратор свяжется с&nbsp;вами и&nbsp;уточнит условия.</p>
+    <label class="request__field">
+      <span>Как вас зовут</span>
+      <input type="text" name="name" autocomplete="name" required autofocus>
+    </label>
+    <label class="request__field">
+      <span>Телефон или e-mail</span>
+      <input type="text" name="contact" autocomplete="tel" required>
+    </label>
+    <div class="request__row">
+      <label class="request__field">
+        <span>Формат</span>
+        <select name="format">
+          <option>фотосъёмка</option>
+          <option>видеосъёмка</option>
+          <option>кино или сериал</option>
+          <option>реклама или клип</option>
+          <option>другое</option>
+        </select>
+      </label>
+      <label class="request__field">
+        <span>Дата и время</span>
+        <input type="text" name="date" placeholder="например, 20.12, 12:00–16:00">
+      </label>
+    </div>
+    <label class="request__field">
+      <span>Что планируете снимать</span>
+      <textarea name="message" rows="3"></textarea>
+    </label>
+    <p class="request__error" role="alert" hidden>Заполните, пожалуйста, имя и&nbsp;контакт для связи.</p>
+    <button class="btn btn--orange request__submit" type="submit" value="send">отправить заявку <span class="arrow" aria-hidden="true">→</span></button>
+    <p class="request__note">Откроется почтовая программа с&nbsp;готовым письмом на&nbsp;<a href="mailto:museum50@mail.ru">museum50@mail.ru</a>.</p>
+  </form>
+</dialog>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

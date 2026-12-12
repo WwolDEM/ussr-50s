@@ -1,0 +1,718 @@
+/* =========================================================
+   Вторая страница: «съёмки и аренда» (shoots.html)
+   Подключается после css/style.css и css/adaptive.css.
+   Всё общее — шрифты, --u, темы (data-theme), шапка, футер, кнопки,
+   «капсулы», план квартиры, оранжевые плашки, контакты, анимации —
+   берётся оттуда. Здесь — только новое для этой страницы.
+   Координаты — px макета (кадр «сайт» 469:347), как на главной.
+   ========================================================= */
+
+/* ---------- 01 шапка: шесть пунктов меню ---------- */
+
+.page--shoots .header__nav {
+  --x: 330;
+}
+
+.page--shoots .header__menu {
+  width: calc(1170 * var(--u));
+}
+
+/* ---------- 02 первый экран: две кнопки в вырезе «капсулы» ---------- */
+
+.hero__ticket {
+  --x: 1620; --y: 662; --w: 260; --h: 72;
+  animation: fade-in 1.2s var(--ease-soft) 1.45s both;
+}
+
+/* ---------- 03 съёмки в музее (раскладка «о музее») ---------- */
+
+.about__photo--skis {
+  --x: 195; --y: 421; --w: 455; --h: 678;
+}
+
+.about--shoots .about__photo--book {
+  --y: 932; --w: 291; --h: 172;
+}
+
+/* =========================================================
+   04 аренда — оранжевая плашка-«билет», как у «жильцов» на главной
+   ========================================================= */
+
+.lease {
+  position: relative;
+  height: calc(1028 * var(--u));
+  overflow: clip; /* края плашки уходят за экран */
+}
+
+.lease__card {
+  position: absolute;
+  inset: 0;
+}
+
+.lease__card::before {
+  content: "";
+  position: absolute;
+  left: calc(-212.49 * var(--u));
+  top: 0;
+  width: calc(2407.32 * var(--u));
+  height: calc(1028.29 * var(--u));
+  background: url("../assets/svg/plaque-orange.svg") 0 0 / 100% 100% no-repeat;
+}
+
+.lease__card > * {
+  position: absolute;
+  left: calc(var(--x, 0) * var(--u));
+  top: calc(var(--y, 0) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+}
+
+.lease__title {
+  --x: 195; --y: 174;
+  color: var(--c-black);
+}
+
+.lease__photo {
+  --x: 193; --y: 250; --w: 767; --h: 542;
+  object-fit: cover;
+}
+
+.lease__heading {
+  --x: 1007; --y: 250; --w: 445;
+  color: var(--c-white);
+  font-weight: 700;
+  font-size: max(15px, calc(24 * var(--u)));
+  line-height: calc(17 * var(--u));
+}
+
+.lease__sub {
+  display: block;
+  font-size: max(12px, calc(17 * var(--u)));
+  line-height: calc(28 * var(--u));
+}
+
+.lease__text {
+  --x: 1007; --y: 323; --w: 755;
+  color: var(--c-black);
+}
+
+.lease__btn {
+  --x: 1476; --y: 725; --w: 269; --h: 67;
+}
+
+/* =========================================================
+   05 локации (раскладка «интерьера»: заголовок, фото-полоса, план)
+   ========================================================= */
+
+.interior--shoots {
+  height: calc(1927 * var(--u));
+}
+
+/* план — тот же компонент, что на главной, но стоит правее */
+.interior--shoots .plan {
+  --x: 100;
+}
+
+/* подпись внутри плана: площадь + ссылка на подробную планировку */
+.plan__note {
+  --x: 116; --y: 828; --w: 254;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(16 * var(--u));
+  font-weight: 700;
+  font-size: var(--fs-body);
+  line-height: 1;
+}
+
+.btn.plan__note-btn {
+  width: calc(125 * var(--u));
+  height: calc(67 * var(--u));
+  font-size: max(13px, calc(20 * var(--u)));
+}
+
+/* ---------- карточки комнат справа и снизу ---------- */
+
+.loc-cards {
+  inset: 0;
+  width: auto;
+  height: auto;
+  pointer-events: none;
+}
+
+.loc-cards > .loc-cards__intro,
+.loc-card > * {
+  position: absolute;
+  left: calc(var(--x, 0) * var(--u));
+  top: calc(var(--y, 0) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  pointer-events: auto;
+}
+
+.loc-cards__intro { --x: 1185; --y: 461; --w: 600; }
+
+.loc-card__photo {
+  object-fit: cover;
+  outline: calc(3 * var(--u)) solid transparent;
+  outline-offset: calc(8 * var(--u));
+}
+
+.loc-card__title {
+  font-weight: 700;
+  transition: color 0.45s var(--ease-soft);
+}
+
+.loc-card__title + p {
+  margin-top: 1em;
+}
+
+/* комната, выбранная на плане (или под курсором), подсвечена */
+.loc-card.is-active .loc-card__photo {
+  outline-color: var(--c-orange);
+}
+
+.loc-card.is-active .loc-card__title {
+  color: var(--c-orange);
+}
+
+.loc-card--hall .loc-card__photo    { --x: 1185; --y: 526;  --w: 273; --h: 269; }
+.loc-card--hall .loc-card__body     { --x: 1495; --y: 526;  --w: 264; }
+
+.loc-card--bath .loc-card__photo    { --x: 1495; --y: 836;  --w: 296; --h: 323; }
+.loc-card--bath .loc-card__body     { --x: 1203; --y: 862;  --w: 264; }
+
+.loc-card--kitchen .loc-card__photo { --x: 1185; --y: 1198; --w: 272; --h: 269; }
+.loc-card--kitchen .loc-card__body  { --x: 1495; --y: 1198; --w: 264; }
+
+.loc-card--living .loc-card__photo  { --x: 100;  --y: 1537; --w: 272; --h: 269; }
+.loc-card--living .loc-card__body   { --x: 410;  --y: 1537; --w: 203; }
+
+.loc-card--bedroom .loc-card__photo { --x: 703;  --y: 1537; --w: 272; --h: 268; }
+.loc-card--bedroom .loc-card__body  { --x: 1013; --y: 1537; --w: 203; }
+
+.loc-card--balcony .loc-card__photo { --x: 1306; --y: 1537; --w: 271; --h: 272; }
+.loc-card--balcony .loc-card__body  { --x: 1616; --y: 1537; --w: 203; }
+
+/* =========================================================
+   06 стоимость — общий компонент .rental (оранжевая плашка + фото)
+   ========================================================= */
+
+.rental--prices {
+  height: calc(900 * var(--u));
+}
+
+.rental--prices .rental__text p + p {
+  margin-top: 1.133em; /* пустая строка, как в макете */
+}
+
+.rental--prices .rental__prices {
+  --y: 572;
+}
+
+/* =========================================================
+   07 FAQ — <details>/<summary>, раскрываются без JS.
+   Две колонки по три вопроса; номера крупно, Racama.
+   ========================================================= */
+
+.faq {
+  position: relative;
+  padding: calc(204 * var(--u)) 0 calc(162 * var(--u)) calc(175 * var(--u));
+  interpolate-size: allow-keywords; /* плавное раскрытие (где поддерживается) */
+}
+
+.faq__title {
+  position: absolute;
+  left: calc(195 * var(--u));
+  top: calc(82 * var(--u));
+}
+
+.faq__list {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(30 * var(--u));
+}
+
+.faq__col {
+  display: flex;
+  flex-direction: column;
+  gap: calc(30 * var(--u));
+  width: calc(778 * var(--u));
+}
+
+.faq__item {
+  border: calc(2 * var(--u)) solid var(--c-orange);
+}
+
+.faq__q {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(24 * var(--u));
+  min-height: calc(127 * var(--u));
+  padding: 0 calc(41 * var(--u)) 0 calc(197 * var(--u));
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq__q::-webkit-details-marker {
+  display: none;
+}
+
+.faq__num {
+  position: absolute;
+  /* как в макете: строка высотой «auto» (1.2) от y 31 —
+     цифры чуть заходят за нижнюю рамку */
+  left: calc(10 * var(--u));
+  top: calc(29 * var(--u));
+  font-family: var(--f-display);
+  font-size: calc(118 * var(--u));
+  line-height: 1.2;
+  color: var(--c-orange);
+  pointer-events: none;
+}
+
+.faq__text {
+  max-width: calc(406 * var(--u));
+  font-weight: 700;
+  font-size: max(14px, calc(22 * var(--u)));
+  line-height: 1.133;
+  transition: color 0.45s var(--ease-soft);
+}
+
+.faq__chevron {
+  flex: none;
+  width: calc(63 * var(--u));
+  height: calc(36 * var(--u));
+  margin-left: auto;
+  fill: none;
+  stroke: var(--c-orange);
+  stroke-width: 6;
+  transition: rotate 0.45s var(--ease-soft), translate 0.45s var(--ease-soft);
+}
+
+.faq__q:hover .faq__text {
+  color: var(--c-orange);
+}
+
+.faq__item:not([open]) .faq__q:hover .faq__chevron {
+  translate: 0 calc(4 * var(--u));
+}
+
+.faq__item[open] .faq__chevron {
+  rotate: 180deg;
+}
+
+.faq__a {
+  max-width: calc(560 * var(--u));
+  padding: 0 calc(41 * var(--u)) calc(32 * var(--u)) calc(197 * var(--u));
+  font-size: var(--fs-body);
+  line-height: 1.3;
+}
+
+.faq__a a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.faq__a a:hover {
+  color: var(--c-orange);
+}
+
+/* плавное раскрытие ответа: в браузерах без ::details-content — сразу */
+.faq__item::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition: block-size 0.45s var(--ease-soft), content-visibility 0.45s allow-discrete;
+}
+
+.faq__item[open]::details-content {
+  block-size: auto;
+}
+
+/* =========================================================
+   Форма заявки (<dialog>): «бланк» на кремовой бумаге
+   ========================================================= */
+
+.request {
+  /* внутри формы — светлая тема */
+  --page-bg: var(--c-cream);
+  --page-fg: var(--c-black);
+  --accent-hover-bg: var(--c-black);
+  --accent-hover-fg: var(--c-white);
+  width: min(640px, calc(100% - 32px));
+  max-height: calc(100vh - 32px);
+  max-height: calc(100svh - 32px);
+  padding: 0;
+  border: 0;
+  background: var(--page-bg);
+  color: var(--page-fg);
+  font-family: var(--f-text);
+}
+
+.request[open] {
+  animation: request-in 0.35s var(--ease-soft) both;
+}
+
+.request::backdrop {
+  background: rgb(0 0 0 / 0.72);
+}
+
+@keyframes request-in {
+  from { opacity: 0; translate: 0 16px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+.request__form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 44px 44px 34px;
+  border-top: 8px solid var(--c-orange);
+}
+
+.request__close {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  width: 44px;
+  height: 44px;
+  font-size: 34px;
+  line-height: 1;
+  transition: color 0.3s;
+}
+
+.request__close:hover {
+  color: var(--c-orange);
+}
+
+.request__title {
+  font-family: var(--f-display);
+  font-size: 44px;
+  line-height: 1;
+  color: var(--c-orange);
+}
+
+.request__lead {
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.request__row {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 20px;
+}
+
+.request__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.request__field input,
+.request__field select,
+.request__field textarea {
+  width: 100%;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1.5px solid var(--page-fg);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+  font-size: 17px;
+}
+
+.request__field textarea {
+  padding: 8px;
+  border: 1.5px solid var(--page-fg);
+  resize: vertical;
+}
+
+.request__field ::placeholder {
+  color: rgb(0 0 0 / 0.45);
+}
+
+.request__field :focus-visible {
+  outline: none;
+  border-color: var(--c-orange);
+  box-shadow: 0 1.5px 0 var(--c-orange);
+}
+
+.request__error {
+  color: #B33A00;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.btn.request__submit {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 18px 28px;
+  font-size: 18px;
+}
+
+.request__note {
+  font-size: 13px;
+  line-height: 1.35;
+  color: rgb(0 0 0 / 0.65);
+}
+
+.request__note a {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   Адаптив (меньше 1280 px). Общий каркас — в css/adaptive.css.
+   ========================================================= */
+
+@media (max-width: 1279.98px) {
+
+  /* ---------- 02 первый экран: две кнопки в ряд под аркой ---------- */
+
+  .hero--shoots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(8 * var(--m));
+  }
+
+  .hero--shoots .hero__photo {
+    grid-column: 1 / -1;
+  }
+
+  .hero--shoots .hero__ticket,
+  .hero--shoots .hero__buy {
+    display: flex;
+    width: auto;
+    height: calc(56 * var(--m));
+    padding: 0 calc(6 * var(--m));
+    font-size: calc(14.5 * var(--m));
+  }
+
+  .hero--shoots .hero__ticket {
+    border-width: 1.5px;
+  }
+
+  /* ---------- 03 съёмки в музее ---------- */
+
+  .about__photo--skis {
+    width: 62%;
+    height: auto;
+  }
+
+  /* ---------- 04 аренда: оранжевая карточка ---------- */
+
+  .lease {
+    height: auto;
+    padding: calc(48 * var(--m)) var(--g) 0;
+  }
+
+  .lease__card {
+    position: relative;
+    inset: auto;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: calc(16 * var(--m));
+    padding: calc(30 * var(--m)) calc(22 * var(--m)) calc(44 * var(--m));
+  }
+
+  .lease__card::before {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: var(--c-orange);
+    border-radius: calc(36 * var(--m)) calc(36 * var(--m)) calc(120 * var(--m)) calc(36 * var(--m));
+  }
+
+  .lease__card > * {
+    position: static;
+    width: auto;
+    height: auto;
+  }
+
+  .lease__title {
+    font-size: calc(30 * var(--m));
+  }
+
+  .lease__photo {
+    width: 100%;
+    height: auto;
+  }
+
+  .lease__heading {
+    margin-top: calc(6 * var(--m));
+    font-size: calc(19 * var(--m));
+    line-height: 1.2;
+  }
+
+  .lease__sub {
+    margin-top: calc(4 * var(--m));
+    font-size: calc(13 * var(--m));
+    line-height: 1.3;
+  }
+
+  .lease__text {
+    font-size: calc(13.5 * var(--m));
+  }
+
+  .lease__btn {
+    align-self: flex-start;
+  }
+
+  /* ---------- 05 локации ---------- */
+
+  .interior--shoots {
+    height: auto;
+  }
+
+  .plan > .plan__note {
+    position: static;
+    width: auto;
+    height: auto;
+    margin-top: calc(14 * var(--m));
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(14 * var(--m));
+    font-size: calc(13.5 * var(--m));
+    line-height: 1.4;
+  }
+
+  .btn.plan__note-btn {
+    flex: none;
+    width: auto;
+    height: auto;
+    padding: calc(12 * var(--m)) calc(20 * var(--m));
+    font-size: calc(15 * var(--m));
+  }
+
+  .loc-cards {
+    display: flex;
+    flex-direction: column;
+    gap: calc(26 * var(--m));
+    margin-top: calc(18 * var(--m));
+    pointer-events: auto;
+  }
+
+  .loc-cards > .loc-cards__intro,
+  .loc-card > * {
+    position: static;
+    width: auto;
+    height: auto;
+  }
+
+  .loc-card {
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    align-items: start;
+    gap: calc(14 * var(--m));
+  }
+
+  .loc-card__photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    outline-offset: 4px;
+    outline-width: 2px;
+  }
+
+  .loc-card__body {
+    font-size: calc(13.5 * var(--m));
+  }
+
+  /* ---------- 06 стоимость ---------- */
+
+  .rental--prices {
+    height: auto;
+  }
+
+  /* ---------- 07 FAQ: одна колонка ---------- */
+
+  .faq {
+    padding: calc(48 * var(--m)) var(--g) 0;
+  }
+
+  .faq__title {
+    position: static;
+    margin-bottom: calc(22 * var(--m));
+  }
+
+  .faq__list,
+  .faq__col {
+    flex-direction: column;
+    gap: calc(12 * var(--m));
+  }
+
+  .faq__col {
+    width: 100%;
+  }
+
+  .faq__item {
+    border-width: 2px;
+  }
+
+  .faq__q {
+    gap: calc(12 * var(--m));
+    min-height: calc(84 * var(--m));
+    padding: calc(14 * var(--m)) calc(16 * var(--m)) calc(14 * var(--m)) calc(82 * var(--m));
+  }
+
+  .faq__num {
+    left: calc(8 * var(--m));
+    top: calc(22 * var(--m));
+    font-size: calc(46 * var(--m));
+    line-height: 1.2;
+  }
+
+  .faq__text {
+    max-width: none;
+    font-size: calc(15 * var(--m));
+    line-height: 1.25;
+  }
+
+  .faq__chevron {
+    width: calc(26 * var(--m));
+    height: calc(15 * var(--m));
+  }
+
+  .faq__a {
+    max-width: none;
+    padding: 0 calc(16 * var(--m)) calc(18 * var(--m)) calc(82 * var(--m));
+    font-size: calc(14 * var(--m));
+    line-height: 1.4;
+  }
+
+  /* ---------- форма заявки ---------- */
+
+  .request__form {
+    gap: 14px;
+    padding: 34px 20px 24px;
+  }
+
+  .request__title {
+    font-size: 32px;
+  }
+
+  .request__lead {
+    font-size: 14px;
+  }
+
+  .request__row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .request__field input,
+  .request__field select,
+  .request__field textarea {
+    font-size: 16px; /* меньше 16 — iOS приближает поле при фокусе */
+  }
+}

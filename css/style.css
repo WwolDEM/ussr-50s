@@ -53,6 +53,42 @@
   --transition: 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+/* ---------- темы ----------
+   Обе страницы живут на одной базе: компоненты берут цвета
+   из переменных темы, а тема задаётся атрибутом на <html>:
+   data-theme="light" — главная (белая), data-theme="dark" — «съёмки и аренда». */
+
+:root,
+[data-theme="light"] {
+  --page-bg: var(--c-white);
+  --page-fg: var(--c-black);
+
+  /* кнопка справа в шапке */
+  --hbtn-bg: var(--c-white);
+  --hbtn-fg: var(--c-black);
+  --hbtn-border: var(--c-black);
+  --hbtn-hover-bg: var(--c-black);
+  --hbtn-hover-fg: var(--c-white);
+
+  /* оранжевая кнопка при наведении */
+  --accent-hover-bg: var(--c-black);
+  --accent-hover-fg: var(--c-white);
+}
+
+[data-theme="dark"] {
+  --page-bg: var(--c-black);
+  --page-fg: var(--c-cream);
+
+  --hbtn-bg: var(--c-orange);
+  --hbtn-fg: var(--c-cream);
+  --hbtn-border: var(--c-cream);
+  --hbtn-hover-bg: var(--c-cream);
+  --hbtn-hover-fg: var(--c-black);
+
+  --accent-hover-bg: var(--c-cream);
+  --accent-hover-fg: var(--c-black);
+}
+
 /* ---------- база ---------- */
 
 *,
@@ -68,8 +104,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--c-white);
-  color: var(--c-black);
+  background: var(--page-bg);
+  color: var(--page-fg);
   font-family: var(--f-text);
   font-size: var(--fs-body);
   line-height: 1;
@@ -239,6 +275,14 @@ b {
   color: var(--c-black);
 }
 
+/* контурная: рамка и текст — цветом страницы */
+.btn--outline {
+  border: calc(1.5 * var(--u)) solid currentColor;
+  background: transparent;
+  color: var(--page-fg);
+  font-size: max(14px, calc(22 * var(--u)));
+}
+
 .btn--black {
   background: var(--c-black);
   color: var(--c-white);
@@ -271,6 +315,10 @@ b {
   height: 100%;
   overflow: visible;
 }
+
+/* надписи логотипа в шапке — цветом темы (на чёрной странице — кремовые) */
+.header .logo [fill="black"]   { fill: var(--page-fg); }
+.header .logo [stroke="black"] { stroke: var(--page-fg); }
 
 /* ---------- анимация логотипа при загрузке ----------
    1) оранжевые круги «выпрыгивают» по очереди слева направо;
@@ -356,15 +404,22 @@ b {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: calc(1.5 * var(--u)) solid var(--c-black);
-  background: var(--c-white);
+  border: calc(1.5 * var(--u)) solid var(--hbtn-border);
+  background: var(--hbtn-bg);
+  color: var(--hbtn-fg);
   font-weight: 700;
   font-size: max(13px, calc(20 * var(--u)));
+  white-space: nowrap;
   transition: color var(--transition);
 }
 
-.header__rent:hover {
-  color: var(--c-white);
+.header__rent > .arrow {
+  margin-left: 0.6em;
+}
+
+.header__rent:hover,
+.header__rent:focus-visible {
+  color: var(--hbtn-hover-fg);
 }
 
 /* =========================================================
@@ -590,7 +645,7 @@ b {
   font-size: calc(50 * var(--u));
   line-height: 1.2;
   white-space: nowrap;
-  color: var(--c-black);
+  color: var(--page-fg);
   transition: color var(--transition);
 }
 
@@ -1080,7 +1135,11 @@ b {
   position: relative;
   z-index: 1;
   height: calc(420 * var(--u));
+  /* футер на обеих страницах кремовый с чёрным текстом */
+  --page-bg: var(--c-cream);
+  --page-fg: var(--c-black);
   background: var(--c-cream);
+  color: var(--page-fg);
   /* фон на всю ширину окна шире 1920 px */
   box-shadow: 0 0 0 100vmax var(--c-cream);
   clip-path: inset(0 -100vmax);
@@ -1211,10 +1270,13 @@ b {
 }
 
 .btn--orange:hover,
-.btn--orange:focus-visible   { background-color: var(--c-black); }
+.btn--orange:focus-visible   { background-color: var(--accent-hover-bg); color: var(--accent-hover-fg); }
 .btn--black:hover,
 .btn--black:focus-visible    { background-color: var(--c-orange); }
-.header__rent:hover          { background-color: var(--c-black); }
+.btn--outline:hover,
+.btn--outline:focus-visible  { background-color: var(--page-fg); color: var(--page-bg); }
+.header__rent:hover,
+.header__rent:focus-visible  { background-color: var(--hbtn-hover-bg); }
 .ticket__buy:hover,
 .ticket__buy:focus-visible   { background-color: var(--c-orange); }
 
