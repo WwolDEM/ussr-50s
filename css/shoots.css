@@ -202,12 +202,26 @@
 }
 
 /* =========================================================
-   06 стоимость — общий компонент .rental (оранжевая плашка + фото)
+   06 стоимость — листалка: три «плашки» .rental (фото, кино, мероприятие).
+   Слайдер — общий [data-slider] с главной: плашка целиком уезжает влево,
+   следующая приезжает справа (сдвиг — ширина плашки + зазор).
    ========================================================= */
 
 .rental--prices {
+  --ticket-shift: calc(2000 * var(--u));
   height: calc(900 * var(--u));
+  overflow: clip;
 }
+
+.rental__slider {
+  inset: 0;
+  width: auto;
+  height: auto;
+}
+
+/* стрелки — справа от кнопки, на одной линии с ней */
+.rental__prev { --x: 520; --y: 661.5; }
+.rental__next { --x: 600; --y: 661.5; }
 
 .rental--prices .rental__text p + p {
   margin-top: 1.133em; /* пустая строка, как в макете */
@@ -225,7 +239,6 @@
 .faq {
   position: relative;
   padding: calc(204 * var(--u)) 0 calc(162 * var(--u)) calc(175 * var(--u));
-  interpolate-size: allow-keywords; /* плавное раскрытие (где поддерживается) */
 }
 
 .faq__title {
@@ -247,7 +260,11 @@
   width: calc(778 * var(--u));
 }
 
+/* Открытый вопрос — как в макете: плашка вырастает до 238,
+   номер опускается вниз, стрелка разворачивается и уходит вниз,
+   а на месте вопроса появляется ответ. */
 .faq__item {
+  position: relative;
   border: calc(2 * var(--u)) solid var(--c-orange);
 }
 
@@ -260,6 +277,11 @@
   padding: 0 calc(41 * var(--u)) 0 calc(197 * var(--u));
   list-style: none;
   cursor: pointer;
+  transition: min-height 0.45s var(--ease-soft);
+}
+
+.faq__item[open] .faq__q {
+  min-height: calc(234 * var(--u));
 }
 
 .faq__q::-webkit-details-marker {
@@ -277,6 +299,11 @@
   line-height: 1.2;
   color: var(--c-orange);
   pointer-events: none;
+  transition: top 0.45s var(--ease-soft);
+}
+
+.faq__item[open] .faq__num {
+  top: calc(136 * var(--u));
 }
 
 .faq__text {
@@ -284,18 +311,25 @@
   font-weight: 700;
   font-size: max(14px, calc(22 * var(--u)));
   line-height: 1.133;
-  transition: color 0.45s var(--ease-soft);
+  transition: color 0.45s var(--ease-soft), opacity 0.25s var(--ease-soft);
 }
 
+/* вопрос уступает место ответу (для скринридера остаётся) */
+.faq__item[open] .faq__text {
+  opacity: 0;
+}
+
+/* стрелка: в закрытой плашке — по центру справа, в открытой — внизу (как в макете) */
 .faq__chevron {
-  flex: none;
+  position: absolute;
+  right: calc(41 * var(--u));
+  top: calc(45.5 * var(--u));
   width: calc(63 * var(--u));
   height: calc(36 * var(--u));
-  margin-left: auto;
   fill: none;
   stroke: var(--c-orange);
   stroke-width: 6;
-  transition: rotate 0.45s var(--ease-soft), translate 0.45s var(--ease-soft);
+  transition: rotate 0.45s var(--ease-soft), translate 0.45s var(--ease-soft), top 0.45s var(--ease-soft);
 }
 
 .faq__q:hover .faq__text {
@@ -308,34 +342,33 @@
 
 .faq__item[open] .faq__chevron {
   rotate: 180deg;
+  top: calc(153 * var(--u));
 }
 
 .faq__a {
-  max-width: calc(560 * var(--u));
-  padding: 0 calc(41 * var(--u)) calc(32 * var(--u)) calc(197 * var(--u));
-  font-size: var(--fs-body);
-  line-height: 1.3;
+  position: absolute;
+  left: calc(197 * var(--u));
+  top: 0;
+  display: flex;
+  align-items: center;
+  width: calc(406 * var(--u));
+  height: calc(234 * var(--u));
+  font-weight: 700;
+  font-size: max(14px, calc(22 * var(--u)));
+  line-height: 1.133;
+  pointer-events: none; /* клик по ответу закрывает вопрос */
 }
 
-.faq__a a {
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
+.faq__item[open] .faq__a {
+  animation: faq-answer 0.45s var(--ease-soft) 0.12s both;
 }
 
-.faq__a a:hover {
-  color: var(--c-orange);
+@keyframes faq-answer {
+  from { opacity: 0; translate: 0 calc(10 * var(--u)); }
+  to   { opacity: 1; translate: 0 0; }
 }
 
-/* плавное раскрытие ответа: в браузерах без ::details-content — сразу */
-.faq__item::details-content {
-  block-size: 0;
-  overflow: hidden;
-  transition: block-size 0.45s var(--ease-soft), content-visibility 0.45s allow-discrete;
-}
 
-.faq__item[open]::details-content {
-  block-size: auto;
-}
 
 /* =========================================================
    Форма заявки (<dialog>): «бланк» на кремовой бумаге
@@ -645,9 +678,44 @@
 
   /* ---------- 06 стоимость ---------- */
 
+  /* плашки-слайды друг на друге; стрелки — внизу справа, как у «жильцов» */
   .rental--prices {
+    --ticket-shift: calc(100% + 24px);
     height: auto;
+    margin-top: calc(48 * var(--m));
+    padding: 0;
   }
+
+  .rental__slider {
+    position: relative;
+    inset: auto;
+  }
+
+  .rental--prices .slider__slide {
+    gap: calc(20 * var(--m));
+    padding: calc(40 * var(--m)) var(--g) calc(92 * var(--m));
+  }
+
+  /* тексты слайдов разной длины: высоту блока задаёт текущий слайд,
+     остальные лежат поверх, не растягивая его */
+  .rental--prices .slider__slide:not(.is-active) {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
+  .rental--prices .rental__bg {
+    position: absolute;
+    inset: 0 calc(12 * var(--m)) 0 0;
+    z-index: -1;
+    width: auto;
+    height: auto;
+    border-radius: 0 calc(48 * var(--m)) calc(48 * var(--m)) 0;
+  }
+
+  .rental--prices .slider__arrow--prev { right: calc(108 * var(--m)); }
+  .rental--prices .slider__arrow--next { right: calc(34 * var(--m)); }
 
   /* ---------- 07 FAQ: одна колонка ---------- */
 
@@ -677,7 +745,7 @@
   .faq__q {
     gap: calc(12 * var(--m));
     min-height: calc(84 * var(--m));
-    padding: calc(14 * var(--m)) calc(16 * var(--m)) calc(14 * var(--m)) calc(82 * var(--m));
+    padding: calc(14 * var(--m)) calc(54 * var(--m)) calc(14 * var(--m)) calc(82 * var(--m));
   }
 
   .faq__num {
@@ -698,9 +766,35 @@
     height: calc(15 * var(--m));
   }
 
+  /* на узком экране ответ — под вопросом, вопрос остаётся на виду */
+  .faq__item[open] .faq__q {
+    min-height: calc(84 * var(--m));
+  }
+
+  .faq__item[open] .faq__num {
+    top: calc(22 * var(--m));
+  }
+
+  .faq__item[open] .faq__text {
+    opacity: 1;
+  }
+
+  .faq__chevron {
+    top: calc(50% - 7.5 * var(--m));
+    right: calc(16 * var(--m));
+  }
+
+  .faq__item[open] .faq__chevron {
+    top: calc(50% - 7.5 * var(--m));
+  }
+
   .faq__a {
-    max-width: none;
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
     padding: 0 calc(16 * var(--m)) calc(18 * var(--m)) calc(82 * var(--m));
+    font-weight: 400;
     font-size: calc(14 * var(--m));
     line-height: 1.4;
   }

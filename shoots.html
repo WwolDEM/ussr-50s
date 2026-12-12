@@ -197,21 +197,81 @@
       </div>
     </section>
 
-    <!-- 06 стоимость (оранжевая плашка — общий компонент .rental, как на главной) -->
+    <!-- 06 стоимость: листалка из трёх «плашек» (фото, кино, мероприятие).
+         Оранжевая плашка и фото — общий компонент .rental, слайдер — общий [data-slider], как «жильцы» на главной;
+         стрелки в макете не нарисованы — стоят рядом с кнопкой, как на главной у билетов. -->
     <section class="rental rental--prices" id="prices" aria-labelledby="prices-title">
-      <div data-reveal="fade" class="rental__bg" aria-hidden="true"></div>
-      <h2 data-reveal="title" class="h2 h2--sm rental__title" id="prices-title">стоимость</h2>
-      <div data-reveal="up" class="rental__text">
-        <p>Аренда музея-квартиры для фото и&nbsp;видеосъёмок доступна от&nbsp;1&nbsp;часа.</p>
-        <p>Предметы мебели и&nbsp;декора входят в&nbsp;стоимость аренды.</p>
-        <p>Стоимость 1&nbsp;часа аренды в&nbsp;выходные дни повышается на&nbsp;200&nbsp;руб.</p>
+      <div class="slider rental__slider" data-slider aria-roledescription="карусель" aria-label="Стоимость аренды">
+        <div class="slider__track" aria-live="polite">
+          <article class="slider__slide is-active" aria-roledescription="слайд" aria-label="1 из 3: фотосъёмка">
+            <div data-reveal="fade" class="rental__bg" aria-hidden="true"></div>
+            <h2 data-reveal="title" class="h2 h2--sm rental__title" id="prices-title">стоимость</h2>
+            <div data-reveal="up" class="rental__text">
+            <p>Аренда музея-квартиры для фото и&nbsp;видеосъёмок доступна от&nbsp;1&nbsp;часа.</p>
+            <p>Предметы мебели и&nbsp;декора входят в&nbsp;стоимость аренды.</p>
+            <p>Стоимость 1&nbsp;часа аренды в&nbsp;выходные дни повышается на&nbsp;200&nbsp;руб.</p>
+            </div>
+            <ul data-reveal="up" class="rental__prices">
+              <li>фотосъёмка — 2&nbsp;500&nbsp;₽ / час</li>
+            </ul>
+            <a data-reveal="up" data-request data-request-format="фотосъёмка" class="btn btn--black rental__btn" href="mailto:museum50@mail.ru?subject=%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D1%81%D1%8A%D1%91%D0%BC%D0%BA%D1%83">оставить заявку <span class="arrow" aria-hidden="true">→</span></a>
+            <button class="slider__arrow slider__arrow--prev rental__prev" type="button" data-slider-prev aria-label="Предыдущий тариф">
+              <svg viewBox="0 0 47 24" aria-hidden="true"><path d="M45 12H3M14 2 3 12l11 10"/></svg>
+            </button>
+            <button class="slider__arrow slider__arrow--next rental__next" type="button" data-slider-next aria-label="Следующий тариф">
+              <svg viewBox="0 0 47 24" aria-hidden="true"><path d="M2 12h42M33 2l11 10-11 10"/></svg>
+            </button>
+            <img data-reveal="zoom" class="rental__photo" src="assets/img/rental-typewriters.webp" width="760" height="880" loading="lazy"
+                 alt="Печатные машинки и стопки книг на старинном письменном столе">
+          </article>
+          <article class="slider__slide" aria-roledescription="слайд" aria-label="2 из 3: киносъёмка">
+            <div class="rental__bg" aria-hidden="true"></div>
+            <p class="h2 h2--sm rental__title" aria-hidden="true">стоимость</p>
+            <div class="rental__text">
+            <p>Аренда музея-квартиры для киносъёмок доступна по&nbsp;предварительному согласованию.</p>
+            <p>Минимальная продолжительность аренды — 24&nbsp;часа.</p>
+            <p>Предметы мебели и&nbsp;декора входят в&nbsp;стоимость аренды.</p>
+            <p>Ответственность за&nbsp;порчу имущества несёт заказчик, условия прописываются в&nbsp;договоре.</p>
+            <p>У&nbsp;здания есть платная парковка. Заезд осуществляется по&nbsp;номеру автомобиля, выходить из&nbsp;машины не&nbsp;требуется. Важно: при въезде не&nbsp;следует подъезжать вплотную к&nbsp;шлагбауму, так как номер автомобиля должен быть хорошо читаемым, чтобы система могла его корректно распознать.</p>
+            </div>
+            <ul class="rental__prices">
+              <li>киносъёмка — 80&nbsp;000&nbsp;₽ / сутки</li>
+            </ul>
+            <a data-request data-request-format="кино или сериал" class="btn btn--black rental__btn" href="mailto:museum50@mail.ru?subject=%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D1%81%D1%8A%D1%91%D0%BC%D0%BA%D1%83">оставить заявку <span class="arrow" aria-hidden="true">→</span></a>
+            <button class="slider__arrow slider__arrow--prev rental__prev" type="button" data-slider-prev aria-label="Предыдущий тариф">
+              <svg viewBox="0 0 47 24" aria-hidden="true"><path d="M45 12H3M14 2 3 12l11 10"/></svg>
+            </button>
+            <button class="slider__arrow slider__arrow--next rental__next" type="button" data-slider-next aria-label="Следующий тариф">
+              <svg viewBox="0 0 47 24" aria-hidden="true"><path d="M2 12h42M33 2l11 10-11 10"/></svg>
+            </button>
+            <img class="rental__photo" src="assets/img/price-kino.webp" width="760" height="880" loading="lazy"
+                 alt="Красный мотоцикл в комнате музея">
+          </article>
+          <article class="slider__slide" aria-roledescription="слайд" aria-label="3 из 3: мероприятие">
+            <div class="rental__bg" aria-hidden="true"></div>
+            <p class="h2 h2--sm rental__title" aria-hidden="true">стоимость</p>
+            <div class="rental__text">
+            <p>Музей-квартира также доступна для аренды под ваше мероприятие — день рождения, квартирник, тематическая вечеринка.</p>
+            <p>Минимальная продолжительность аренды — 3&nbsp;часа.</p>
+            <p>Площадка не&nbsp;предоставляет услуги кейтеринга. Просьба предусмотреть еду и&nbsp;напитки заранее.</p>
+            <p>Ответственность за&nbsp;порчу имущества несёт заказчик, условия прописываются в&nbsp;договоре.</p>
+            <p>У&nbsp;здания есть платная парковка. Заезд осуществляется по&nbsp;номеру автомобиля, выходить из&nbsp;машины не&nbsp;требуется. Важно: при въезде не&nbsp;следует подъезжать вплотную к&nbsp;шлагбауму, так как номер автомобиля должен быть хорошо читаемым, чтобы система могла его корректно распознать.</p>
+            </div>
+            <ul class="rental__prices">
+              <li>мероприятие — по&nbsp;договорённости</li>
+            </ul>
+            <a data-request data-request-format="мероприятие" class="btn btn--black rental__btn" href="mailto:museum50@mail.ru?subject=%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D1%81%D1%8A%D1%91%D0%BC%D0%BA%D1%83">оставить заявку <span class="arrow" aria-hidden="true">→</span></a>
+            <button class="slider__arrow slider__arrow--prev rental__prev" type="button" data-slider-prev aria-label="Предыдущий тариф">
+              <svg viewBox="0 0 47 24" aria-hidden="true"><path d="M45 12H3M14 2 3 12l11 10"/></svg>
+            </button>
+            <button class="slider__arrow slider__arrow--next rental__next" type="button" data-slider-next aria-label="Следующий тариф">
+              <svg viewBox="0 0 47 24" aria-hidden="true"><path d="M2 12h42M33 2l11 10-11 10"/></svg>
+            </button>
+            <img class="rental__photo" src="assets/img/price-event.webp" width="760" height="880" loading="lazy"
+                 alt="Чёрное пианино с подсвечниками и фарфоровыми статуэтками">
+          </article>
+        </div>
       </div>
-      <ul data-reveal="up" class="rental__prices">
-        <li>фотосъёмка — 2&nbsp;500&nbsp;₽ / час</li>
-      </ul>
-      <a data-reveal="up" data-request class="btn btn--black rental__btn" href="mailto:museum50@mail.ru?subject=%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D1%81%D1%8A%D1%91%D0%BC%D0%BA%D1%83">оставить заявку <span class="arrow" aria-hidden="true">→</span></a>
-      <img data-reveal="zoom" class="rental__photo" src="assets/img/rental-typewriters.webp" width="760" height="880" loading="lazy"
-           alt="Печатные машинки и стопки книг на старинном письменном столе">
     </section>
 
     <!-- 07 FAQ: раскрывающиеся списки на <details>, без JS -->
@@ -225,7 +285,7 @@
               <span class="faq__text">Можно ли отдельно арендовать предмет мебели?</span>
               <svg class="faq__chevron" viewBox="0 0 63 36" aria-hidden="true" focusable="false"><path d="M2.12 2.12l29 29 29-29"/></svg>
             </summary>
-            <p class="faq__a">Да, предметы и&nbsp;мебель доступны для аренды отдельно от&nbsp;площадки.</p>
+            <p class="faq__a">Да, каждый предмет мебели и&nbsp;декора доступен для отдельной аренды. Для уточнения стоимости — оставьте заявку.</p>
           </details>
           <details data-reveal="up" class="faq__item">
             <summary class="faq__q">
@@ -233,8 +293,7 @@
               <span class="faq__text">Есть ли у&nbsp;музея парковка?</span>
               <svg class="faq__chevron" viewBox="0 0 63 36" aria-hidden="true" focusable="false"><path d="M2.12 2.12l29 29 29-29"/></svg>
             </summary>
-            <!-- ЗАГЛУШКА: ответа нет в макете -->
-            <p class="faq__a">Ответ появится позже. Пока можно уточнить у&nbsp;администратора: <a href="tel:+79031283606">+7(903)128-36-06</a>, <a href="mailto:museum50@mail.ru">museum50@mail.ru</a>.</p>
+            <p class="faq__a">Во&nbsp;дворе дома с&nbsp;лампочкой есть платная парковка. Для заезда под шлагбаум необходимо предварительно сообщить администратору.</p>
           </details>
           <details data-reveal="up" class="faq__item">
             <summary class="faq__q">
@@ -242,7 +301,7 @@
               <span class="faq__text">Входит ли мебель<br>в&nbsp;стоимость аренды?</span>
               <svg class="faq__chevron" viewBox="0 0 63 36" aria-hidden="true" focusable="false"><path d="M2.12 2.12l29 29 29-29"/></svg>
             </summary>
-            <p class="faq__a">Да, предметы мебели и&nbsp;декора входят в&nbsp;стоимость аренды.</p>
+            <p class="faq__a">Да! Всё, что есть в&nbsp;музее, автоматически включено в&nbsp;стоимость аренды помещения.</p>
           </details>
         </div>
         <div class="faq__col">
@@ -252,8 +311,7 @@
               <span class="faq__text">Есть ли на&nbsp;площадке техническое оборудование?</span>
               <svg class="faq__chevron" viewBox="0 0 63 36" aria-hidden="true" focusable="false"><path d="M2.12 2.12l29 29 29-29"/></svg>
             </summary>
-            <!-- ЗАГЛУШКА: ответа нет в макете -->
-            <p class="faq__a">Ответ появится позже. Пока можно уточнить у&nbsp;администратора: <a href="tel:+79031283606">+7(903)128-36-06</a>, <a href="mailto:museum50@mail.ru">museum50@mail.ru</a>.</p>
+            <p class="faq__a">Музей-квартира не&nbsp;оснащена техническим оборудованием для съёмок.</p>
           </details>
           <details data-reveal="up" class="faq__item">
             <summary class="faq__q">
@@ -261,8 +319,7 @@
               <span class="faq__text">Нужен ли залог?</span>
               <svg class="faq__chevron" viewBox="0 0 63 36" aria-hidden="true" focusable="false"><path d="M2.12 2.12l29 29 29-29"/></svg>
             </summary>
-            <!-- ЗАГЛУШКА: ответа нет в макете -->
-            <p class="faq__a">Ответ появится позже. Пока можно уточнить у&nbsp;администратора: <a href="tel:+79031283606">+7(903)128-36-06</a>, <a href="mailto:museum50@mail.ru">museum50@mail.ru</a>.</p>
+            <p class="faq__a">При бронировании музея под мероприятие предусмотрен залог в&nbsp;размере 20&nbsp;000&nbsp;руб.</p>
           </details>
           <details data-reveal="up" class="faq__item">
             <summary class="faq__q">
@@ -270,8 +327,7 @@
               <span class="faq__text">Можно ли шуметь на&nbsp;площадке?</span>
               <svg class="faq__chevron" viewBox="0 0 63 36" aria-hidden="true" focusable="false"><path d="M2.12 2.12l29 29 29-29"/></svg>
             </summary>
-            <!-- ЗАГЛУШКА: ответа нет в макете -->
-            <p class="faq__a">Ответ появится позже. Пока можно уточнить у&nbsp;администратора: <a href="tel:+79031283606">+7(903)128-36-06</a>, <a href="mailto:museum50@mail.ru">museum50@mail.ru</a>.</p>
+            <p class="faq__a">Музей-квартира располагается в&nbsp;жилом доме с&nbsp;лампочкой. Мы&nbsp;уважаем и&nbsp;любим наших соседей, поэтому просим вас соблюдать закон о&nbsp;тишине.</p>
           </details>
         </div>
       </div>
@@ -355,6 +411,7 @@
           <option>видеосъёмка</option>
           <option>кино или сериал</option>
           <option>реклама или клип</option>
+          <option>мероприятие</option>
           <option>другое</option>
         </select>
       </label>

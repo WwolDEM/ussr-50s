@@ -491,6 +491,10 @@
         e.preventDefault();
         setMenu(false);
         requestError.hidden = true;
+        // кнопка на слайде «кино» / «мероприятие» сразу выбирает формат
+        var format = link.dataset.requestFormat;
+        var select = requestForm.querySelector('[name="format"]');
+        if (format && select) select.value = format;
         requestDialog.showModal();
       });
     });
