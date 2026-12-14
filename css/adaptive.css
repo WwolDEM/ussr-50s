@@ -280,6 +280,15 @@
     isolation: isolate;
   }
 
+  /* слайды разной длины: высоту слайдера задаёт текущий,
+     остальные лежат поверх, не растягивая его */
+  .slider__slide:not(.is-active) {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
   /* плашка-билет: скруглённая карточка во всю ширину */
   .residents .slider__slide::before,
   .events .slider__slide::before {

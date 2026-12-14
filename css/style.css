@@ -591,6 +591,10 @@ b {
 
 .resident__bio  { --x: 815;  --y: 423;    --w: 755; }
 
+/* основатель: текст длиннее — имя и биография на 28 px выше, как в макете */
+.resident--founder .resident__name { --y: 301; --w: 735; }
+.resident--founder .resident__bio  { --y: 395; }
+
 .resident__note {
   --x: 1125; --y: 773.27; --w: 445;
   font-weight: 700;

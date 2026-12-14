@@ -696,15 +696,6 @@
     padding: calc(40 * var(--m)) var(--g) calc(92 * var(--m));
   }
 
-  /* тексты слайдов разной длины: высоту блока задаёт текущий слайд,
-     остальные лежат поверх, не растягивая его */
-  .rental--prices .slider__slide:not(.is-active) {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-  }
-
   .rental--prices .rental__bg {
     position: absolute;
     inset: 0 calc(12 * var(--m)) 0 0;
